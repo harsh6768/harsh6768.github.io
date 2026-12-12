@@ -4,6 +4,10 @@ export const profile = {
   location: 'Bangalore, India',
   github: 'https://github.com/harsh6768',
   linkedin: 'https://www.linkedin.com/in/harsh6768/',
+  // Shown as a copyable address on the founder design. Leave empty to hide it.
+  email: '',
+  role: 'Founder of DevTools, software engineer at PhonePe',
+  headline: 'I build the payment backends that move money at PhonePe, and DevTools, a toolkit for the small jobs developers do fifty times a day.',
   about:
     'Backend developer and DevOps engineer based in Bangalore, currently at PhonePe. I build REST and event-driven APIs, payment and ride-booking flows, and the infrastructure that ships them: AWS, Docker, CI/CD and Kubernetes.',
 };
@@ -60,10 +64,34 @@ export const projects = [
   { name: 'awesome-stripe', lang: 'JavaScript', stars: 7, desc: 'Cab-ride payments flow: moving funds to merchant accounts with Stripe.', url: 'https://github.com/harsh6768/awesome-stripe' },
   { name: 'web3-basics', lang: 'JavaScript', stars: 5, desc: 'Web3.js primer for connecting to the Ethereum blockchain.', url: 'https://github.com/harsh6768/web3-basics' },
   { name: 'ecr-deploy', lang: 'JavaScript', stars: 0, desc: 'Node service on RDS deployed as a Docker image to EC2 with CI/CD and ECR.', url: 'https://github.com/harsh6768/ecr-deploy' },
-  { name: 'DevTools', lang: 'React / Vite', live: 'https://yourtoolkit.in', desc: '63 fast, browser-local utilities for JSON, encoding, HTTP, SEO, images and PDFs. No sign-up, and nothing leaves your machine.', url: 'https://github.com/harsh6768/your-dev-tool' },
+  { name: 'DevTools', lang: 'React / Vite', live: 'https://yourtoolkit.in', desc: '70 fast, browser-local utilities for JSON, encoding, HTTP, SEO, images and PDFs. No sign-up, and nothing leaves your machine.', url: 'https://github.com/harsh6768/your-dev-tool' },
 ];
 
 export const skills = [
   'Node.js', 'JavaScript', 'Java', 'Python', 'Dart / Flutter', 'Dropwizard', 'Express', 'Fastify',
   'MongoDB', 'MySQL', 'Aerospike', 'Kafka', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Grafana', 'Stripe', 'GraphQL',
 ];
+
+// The product you are building. Used by the founder design.
+export const venture = {
+  name: 'DevTools',
+  url: 'https://yourtoolkit.in',
+  domain: 'yourtoolkit.in',
+  repo: 'https://github.com/harsh6768/your-dev-tool',
+  tagline: 'Every small dev tool, one tab away.',
+  summary:
+    'Seventy browser utilities for JSON, encoding, HTTP, SEO, images, PDFs and LLM work. Everything runs in your browser, so payloads never reach a server, and there is no account to make.',
+  status: 'Live and free',
+  features: [
+    'Workflow bundles that chain tools, like debugging an API response end to end',
+    'Cheatsheets for git, curl, docker, kubectl, linux, grep and vim',
+    'Favorites, recent tools and drafts saved locally in your browser',
+  ],
+  categories: [
+    'Media & Files', 'Data & Formats', 'Encode & Security', 'Time & Math', 'Web & HTTP',
+    'SEO & Links', 'DevOps & System', 'Text', 'AI & LLM',
+  ],
+};
+
+// The handful of tools you would be hired for. The full list is in `skills`.
+export const coreStack = ['Java', 'Dropwizard', 'Node.js', 'Kafka', 'AWS', 'Kubernetes'];

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harsh Chaurasiya: founder of DevTools, software engineer</title>
+    <meta name="description" content="Harsh Chaurasiya builds payment backends at PhonePe and DevTools (yourtoolkit.in), a free, local-first toolkit of 70 browser utilities for developers." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Harsh Chaurasiya, founder of DevTools" />
+    <meta property="og:description" content="Payment backends at PhonePe. DevTools: every small dev tool, one tab away." />
+    <meta property="og:url" content="https://harsh6768.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#e9edf1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a3d'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='%23f7f9fb' text-anchor='middle'%3EHC%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top wrap">
+      <a class="mark" href="#top" aria-label="Harsh Chaurasiya, back to top">HC</a>
+      <nav aria-label="Profiles">
+        <a id="nav-github" href="#">GitHub</a>
+        <a id="nav-linkedin" href="#">LinkedIn</a>
+        <button class="kbd-hint" type="button" id="open-palette" aria-label="Search this page">
+          <kbd id="mod-key">⌘</kbd><kbd>K</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" id="top">
+        <h1 class="name">Harsh Chaurasiya</h1>
+        <p class="role" id="role"></p>
+        <p class="headline" id="headline"></p>
+
+        <div class="palette" role="search">
+          <div class="palette-input">
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <label class="sr-only" for="q">Search Harsh's work, projects and DevTools</label>
+            <input id="q" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Search work, projects, DevTools"
+              role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" />
+            <span class="esc"><kbd>esc</kbd></span>
+          </div>
+          <ul id="results" role="listbox" aria-label="Results"></ul>
+          <div class="palette-foot" aria-hidden="true">
+            <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+            <span><kbd>↵</kbd> open</span>
+            <span class="foot-note">The same shortcut runs <span id="foot-product"></span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="row wrap" id="building" aria-labelledby="h-building">
+        <h2 id="h-building">Building now</h2>
+        <div class="venture">
+          <div class="venture-head">
+            <h3><a id="v-link" href="#"></a></h3>
+            <span class="status" id="v-status"></span>
+          </div>
+          <p class="tagline" id="v-tagline"></p>
+          <p id="v-summary"></p>
+          <ul class="features" id="v-features"></ul>
+          <p class="cats" id="v-cats"></p>
+          <div class="actions">
+            <a class="btn primary" id="v-open" href="#">Open DevTools</a>
+            <a class="btn" id="v-repo" href="#">Read the source</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="row wrap" id="work" aria-labelledby="h-work">
+        <h2 id="h-work">Work</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <section class="row wrap" id="builds" aria-labelledby="h-builds">
+        <h2 id="h-builds">Other builds</h2>
+        <ul class="builds" id="builds-list"></ul>
+      </section>
+
+      <section class="row wrap" id="stack" aria-labelledby="h-stack">
+        <h2 id="h-stack">Stack</h2>
+        <div>
+          <p class="core" id="core"></p>
+          <p class="also"><span>Also shipped with</span> <span id="also"></span></p>
+        </div>
+      </section>
+
+      <section class="row wrap" id="education" aria-labelledby="h-edu">
+        <h2 id="h-edu">Education</h2>
+        <p class="edu" id="edu"></p>
+      </section>
+
+      <section class="row wrap contact" id="contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">Contact</h2>
+        <div>
+          <p class="contact-line">Building something in payments, developer tooling or infrastructure? I'd like to hear about it.</p>
+          <div class="actions" id="contact-actions"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span>© <span id="year"></span> Harsh Chaurasiya, <span id="loc"></span></span>
+      <a href="./styles/" id="styles-link">Other designs</a>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
