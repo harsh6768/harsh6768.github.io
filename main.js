@@ -1,202 +1,265 @@
 import * as THREE from 'three';
-import { profile, experience, education, projects, skills } from './data.js';
+import { profile, experience, education, projects, skills, venture, coreStack } from './data.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
+const $ = (id) => document.getElementById(id);
+const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ext = (a, url) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 /* ---------- Content ---------- */
-document.getElementById('about-text').textContent = profile.about;
-document.getElementById('linkedin').href = profile.linkedin;
-document.getElementById('year').textContent = new Date().getFullYear();
+$('role').textContent = profile.role;
+$('headline').textContent = profile.headline;
+$('year').textContent = new Date().getFullYear();
+$('loc').textContent = profile.location;
+$('mod-key').textContent = isMac ? '⌘' : 'Ctrl';
+$('styles-link').href = location.pathname.includes('/styles/') ? '../' : './styles/';
+ext($('hero-open'), venture.url);
 
-document.getElementById('timeline').innerHTML = experience.map((e) => `
-  <li class="reveal">
-    <h3>${e.role} · ${e.company}</h3>
-    <div class="meta">${e.period}</div>
-    ${e.points.length ? `<ul>${e.points.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
-    ${e.skills ? `<p class="skills-line">${e.skills}</p>` : ''}
-  </li>`).join('');
+// Product sheet
+$('product-meta').textContent = `SHEET 01 · PRODUCT · ${venture.status.toUpperCase()} AT ${venture.domain.toUpperCase()}`;
+$('v-name').textContent = venture.name;
+$('v-tagline').textContent = venture.tagline;
+$('v-summary').textContent = venture.summary;
+$('v-features').innerHTML = venture.features.map((f) => `<li>${esc(f)}</li>`).join('');
+ext($('v-open'), venture.url);
+ext($('v-repo'), venture.repo);
+const spec = [
+  ['Tools', `70, in ${venture.categories.length} categories`],
+  ['Runs', 'In your browser. Payloads never reach a server.'],
+  ['Account', 'None needed'],
+  ['Shortcut', '⌘K / Ctrl+K to find anything'],
+  ['Price', 'Free'],
+];
+$('spec').innerHTML = spec.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
 
-document.getElementById('education').innerHTML = education.map((e) => `
-  <li class="reveal">
-    <h3>${e.school}</h3>
-    <div class="meta">${e.period}</div>
-    <p>${e.degree}</p>
-    ${e.detail ? `<p class="skills-line">${e.detail}</p>` : ''}
-  </li>`).join('');
-
-document.getElementById('cards').innerHTML = projects.map((p) => `
+// Other builds
+const others = projects.filter((p) => p.url !== venture.repo);
+$('cards').innerHTML = others.map((p) => `
   <article class="card">
-    <a class="overlay" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub"></a>
-    <h3>${p.name}</h3>
-    <p>${p.desc}</p>
-    <div class="card-meta"><span>${p.lang}</span>${p.live ? `<a class="live" href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : `<span>★ ${p.stars}</span>`}</div>
+    <a class="overlay" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on GitHub"></a>
+    <h3>${esc(p.name.toUpperCase())}</h3>
+    <p>${esc(p.desc)}</p>
+    <div class="card-meta"><span>${esc(p.lang)}</span><span>${p.stars ? `★ ${p.stars}` : ''}</span></div>
   </article>`).join('');
 
-document.getElementById('chips').innerHTML = skills.map((s) => `<span class="chip">${s}</span>`).join('');
+// Track record: one line per job, newest revision first
+const years = (s) => s.split(' – ').map((x) => (/present/i.test(x) ? 'now' : (x.match(/\d{4}/) || [x])[0]))
+  .filter((v, i, a) => a.indexOf(v) === i).join('–');
+const jobs = experience.filter((e) => e.oneLine);
+$('revs').innerHTML = jobs.map((e, i) => {
+  const [when, place] = e.period.split(' · ');
+  const rev = String.fromCharCode(65 + jobs.length - 1 - i);
+  return `<tr>
+    <td class="rev">${rev}</td>
+    <td class="yrs">${esc(years(when))}</td>
+    <td class="where">${esc(e.company)}<span>${esc(e.role)}${place ? `, ${esc(place)}` : ''}</span></td>
+    <td>${esc(e.oneLine)}</td>
+  </tr>`;
+}).join('');
+$('chips').innerHTML = coreStack.map((s) => `<span class="chip">${esc(s.toUpperCase())}</span>`).join('');
+const coreSet = new Set(coreStack.map((s) => s.toLowerCase()));
+$('also').textContent = 'Also shipped with ' + skills.filter((s) => !coreSet.has(s.toLowerCase())).join(', ') + '.';
+const degree = education[0];
+$('edu').textContent = `Education: ${degree.degree}, ${degree.school}, ${degree.period.replace(' – ', '–')}.`;
 
-/* ---------- Typed role line ---------- */
-const roles = ['Backend Developer', 'DevOps Engineer', 'Payments & APIs', 'Cloud on AWS'];
-const typedEl = document.getElementById('typed');
-if (reduceMotion) {
-  typedEl.textContent = roles[0];
-} else {
-  let r = 0, c = 0, deleting = false;
-  const step = () => {
-    const word = roles[r];
-    c += deleting ? -1 : 1;
-    typedEl.textContent = word.slice(0, c);
-    let delay = deleting ? 45 : 90;
-    if (!deleting && c === word.length) { delay = 1600; deleting = true; }
-    else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 300; }
-    setTimeout(step, delay);
-  };
-  step();
+// Contact
+const actions = $('contact-actions');
+if (profile.email) {
+  actions.insertAdjacentHTML('beforeend', `<a class="btn solid" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`);
 }
+actions.insertAdjacentHTML('beforeend', `
+  <a class="btn${profile.email ? '' : ' solid'}" href="${esc(profile.linkedin)}" target="_blank" rel="noopener">Message on LinkedIn</a>
+  <a class="btn" href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub</a>`);
 
-/* ---------- Reveal + counters ---------- */
-const io = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('in');
-    entry.target.querySelectorAll('[data-count]').forEach(countUp);
-    io.unobserve(entry.target);
+/* ---------- Command palette ---------- */
+const commands = [
+  { group: venture.name, title: `Open ${venture.name}`, hint: venture.domain, href: venture.url, keys: venture.tagline + ' json encoding http seo pdf image ' + venture.categories.join(' ') },
+  { group: venture.name, title: `Read the ${venture.name} source`, hint: 'GitHub', href: venture.repo },
+  { group: 'On this page', title: 'Product', hint: venture.name, href: '#product', keys: 'founder startup' },
+  { group: 'On this page', title: 'Other builds', hint: `${others.length} projects`, href: '#builds', keys: 'projects' },
+  { group: 'On this page', title: 'Track record', hint: jobs.map((e) => e.company).slice(0, 2).join(', '), href: '#record',
+    keys: 'experience career work stack skills ' + skills.join(' ') + ' ' + jobs.map((e) => `${e.company} ${e.oneLine}`).join(' ') },
+  { group: 'On this page', title: 'Contact', hint: 'Get in touch', href: '#contact', keys: 'email hire' },
+  ...others.map((p) => ({ group: 'Projects', title: p.name, hint: p.lang, href: p.url, keys: p.desc, searchOnly: true })),
+  { group: 'Elsewhere', title: 'GitHub', hint: 'harsh6768', href: profile.github },
+  { group: 'Elsewhere', title: 'LinkedIn', hint: 'harsh6768', href: profile.linkedin },
+];
+
+const input = $('q');
+const list = $('results');
+let shown = [];
+let active = 0;
+const matches = (c, q) => (!q ? !c.searchOnly : q.split(/\s+/).every((t) => `${c.title} ${c.hint} ${c.keys || ''} ${c.group}`.toLowerCase().includes(t)));
+
+function renderPalette() {
+  const q = input.value.trim().toLowerCase();
+  shown = commands.filter((c) => matches(c, q));
+  active = Math.min(active, Math.max(shown.length - 1, 0));
+  if (!shown.length) {
+    list.innerHTML = `<li class="empty">No match for “${esc(input.value)}”. Try kafka, stripe or json.</li>`;
+    input.removeAttribute('aria-activedescendant');
+    return;
   }
-}, { threshold: 0.2 });
-document.querySelectorAll('.reveal, [data-count]').forEach((el) => io.observe(el));
-
-function countUp(el) {
-  const target = Number(el.dataset.count);
-  if (reduceMotion) { el.textContent = target; return; }
-  const start = performance.now();
-  const tick = (now) => {
-    const t = Math.min((now - start) / 1400, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  let html = '', last = '';
+  shown.forEach((c, i) => {
+    if (c.group !== last) { html += `<li class="group" role="presentation">${esc(c.group)}</li>`; last = c.group; }
+    html += `<li role="option" id="opt-${i}" data-i="${i}" aria-selected="${i === active}"><span>${esc(c.title)}</span><span class="hint-r">${esc(c.hint || '')}</span></li>`;
+  });
+  list.innerHTML = html;
+  input.setAttribute('aria-activedescendant', `opt-${active}`);
 }
-
-/* ---------- Cursor spotlight ---------- */
-const glow = document.querySelector('.cursor-glow');
-if (finePointer && !reduceMotion) {
-  window.addEventListener('pointermove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
-} else {
-  glow.style.display = 'none';
+function setActive(i) {
+  if (!shown.length) return;
+  active = (i + shown.length) % shown.length;
+  list.querySelectorAll('[role="option"]').forEach((el) => el.setAttribute('aria-selected', String(+el.dataset.i === active)));
+  input.setAttribute('aria-activedescendant', `opt-${active}`);
+  list.querySelector(`#opt-${active}`)?.scrollIntoView({ block: 'nearest' });
 }
+function runCommand(c) {
+  if (!c) return;
+  if (c.href.startsWith('#')) { document.querySelector(c.href)?.scrollIntoView(); history.replaceState(null, '', c.href); }
+  else window.open(c.href, '_blank', 'noopener');
+}
+input.addEventListener('input', () => { active = 0; renderPalette(); });
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); runCommand(shown[active]); }
+  else if (e.key === 'Escape') { if (input.value) { input.value = ''; renderPalette(); } else input.blur(); }
+});
+list.addEventListener('mousemove', (e) => { const o = e.target.closest('[role="option"]'); if (o && +o.dataset.i !== active) setActive(+o.dataset.i); });
+list.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o) runCommand(shown[+o.dataset.i]); });
+function focusPalette() { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }); input.select(); }
+$('open-palette').addEventListener('click', focusPalette);
+document.addEventListener('keydown', (e) => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); focusPalette(); }
+  else if (e.key === '/' && !typing) { e.preventDefault(); focusPalette(); }
+});
+renderPalette();
 
-/* ---------- Three.js scene ---------- */
+/* ---------- Three.js setup ---------- */
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xe6e1ff, 0.02);
-const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+const aim = new THREE.Vector3(1.5, 0, 0);
 
-// Soft studio light for clay: a sky/ground hemisphere plus a warm key light
-scene.add(new THREE.HemisphereLight(0xffffff, 0xf2c6d0, 1.6));
-const key = new THREE.DirectionalLight(0xffffff, 1.4);
-key.position.set(5, 8, 6);
-scene.add(key);
-const fill = new THREE.PointLight(0xffd3b6, 6, 40);
-fill.position.set(-6, -2, 4);
-scene.add(fill);
+const INK = 0xe9f1ff, ACCENT = 0xffd166;
+const lineMat = (color, opacity = 1) => new THREE.LineBasicMaterial({ color, transparent: true, opacity });
 
-const CLAY = [0xff9eb5, 0xffc38b, 0x9ee6c9, 0xa9b8ff, 0xffe27a, 0xd9b8ff];
+// Faint floor grid, like the ground plane of an elevation drawing
+const floorPts = [];
+for (let x = -30; x <= 30; x += 2) floorPts.push(new THREE.Vector3(x, -3.4, -20), new THREE.Vector3(x, -3.4, 20));
+for (let z = -20; z <= 20; z += 2) floorPts.push(new THREE.Vector3(-30, -3.4, z), new THREE.Vector3(30, -3.4, z));
+scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(floorPts), lineMat(INK, 0.12)));
 
-// Project blobs: squishy clay spheres in a ring. Hover shows label, click opens repo.
-const blobs = [];
-const blobGroup = new THREE.Group();
-blobGroup.position.set(5, 0, 0); // sit the ring to the right so the text stays clear
-scene.add(blobGroup);
-projects.forEach((p, i) => {
-  const a = (i / projects.length) * Math.PI * 2;
-  const base = new THREE.Vector3(Math.cos(a) * 5.5, 0.5 * Math.sin(a * 2), Math.sin(a) * 5.5);
-  const geo = new THREE.IcosahedronGeometry(0.6, 5);
-  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: CLAY[i % CLAY.length], roughness: 0.55, metalness: 0 }));
-  mesh.position.copy(base);
-  mesh.userData = {
-    name: p.name, url: p.url, base: base.clone(), phase: i,
-    dirs: Float32Array.from(geo.attributes.position.array),
-    pos: geo.attributes.position,
+/* ---------- The rack: edges drawn bottom to top under a scan line ---------- */
+const RACK_X = 4.6;
+const rack = new THREE.Group();
+rack.position.set(RACK_X, 0, 0);
+scene.add(rack);
+
+const edgeSets = [];
+function addEdges(geometry, x, y, z) {
+  const arr = new THREE.EdgesGeometry(geometry).attributes.position.array.slice();
+  for (let i = 0; i < arr.length; i += 3) { arr[i] += x; arr[i + 1] += y; arr[i + 2] += z; }
+  edgeSets.push({ arr, y });
+}
+addEdges(new THREE.BoxGeometry(3.2, 6.4, 2.4), 0, 0, 0); // chassis
+for (let k = 0; k < 9; k++) addEdges(new THREE.BoxGeometry(2.8, 0.3, 2.0), 0, -2.8 + k * 0.7, 0); // shelves
+addEdges(new THREE.BoxGeometry(3.6, 0.2, 2.8), 0, -3.3, 0); // feet
+edgeSets.sort((a, b) => a.y - b.y);
+
+const totalFloats = edgeSets.reduce((n, s) => n + s.arr.length, 0);
+const rackPositions = new Float32Array(totalFloats);
+let off = 0;
+edgeSets.forEach((s) => { rackPositions.set(s.arr, off); off += s.arr.length; });
+const rackGeo = new THREE.BufferGeometry();
+rackGeo.setAttribute('position', new THREE.BufferAttribute(rackPositions, 3));
+rackGeo.setDrawRange(0, reduceMotion ? totalFloats / 3 : 0);
+rack.add(new THREE.LineSegments(rackGeo, lineMat(INK, 0.95)));
+const rackVertexCount = totalFloats / 3;
+const RACK_BOTTOM = -3.4, RACK_TOP = 3.3;
+const DRAW_SECONDS = 3.2;
+
+// Scan line: a bright bar that sweeps up the rack while it draws
+const scanGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.4, 0, 1.4), new THREE.Vector3(2.4, 0, 1.4)]);
+const scanLine = new THREE.Line(scanGeo, lineMat(ACCENT, 0.9));
+rack.add(scanLine);
+
+// Dimension line on the right with ticks; fades in after the drawing finishes
+const dimPts = [];
+const DIM_X = 2.4;
+dimPts.push(new THREE.Vector3(DIM_X, RACK_BOTTOM, 0), new THREE.Vector3(DIM_X, RACK_TOP, 0));
+for (let y = RACK_BOTTOM; y <= RACK_TOP + 0.01; y += 0.67) {
+  dimPts.push(new THREE.Vector3(DIM_X - 0.2, y, 0), new THREE.Vector3(DIM_X + 0.2, y, 0));
+}
+const dimMat = lineMat(ACCENT, 0);
+rack.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dimPts), dimMat));
+
+/* ---------- Modules: slide out of the rack as you scroll, pop forward on hover ---------- */
+const modules = [];
+const leaderGroup = new THREE.Group();
+scene.add(leaderGroup);
+const leaderMat = lineMat(ACCENT, 0.9);
+const CALLOUT = new THREE.Vector3(8.2, 0, 3.6);
+
+const rackItems = venture.categories.map((c) => ({ name: c, url: venture.url }));
+const STEP = 5.6 / rackItems.length;
+rackItems.forEach((p, i) => {
+  const y = -2.6 + i * STEP;
+  const geo = new THREE.BoxGeometry(2.3, Math.min(0.55, STEP * 0.7), 1.5);
+  const group = new THREE.Group();
+  group.position.set(0, y, 1.7); // local to the rack, so modules turn with it
+  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), lineMat(INK, 0.9)));
+  const hit = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+  group.add(hit);
+  // A small packet that travels along the leader line while it is active
+  const packet = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: ACCENT }));
+  packet.visible = false;
+  leaderGroup.add(packet);
+  const leader = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), leaderMat);
+  leader.visible = false;
+  leaderGroup.add(leader);
+  group.userData = {
+    url: p.url, name: p.name, edges: group.children[0], hit, base: new THREE.Vector3(0, y, 1.7),
+    leader, packet, pos: 0, vel: 0, hot: 0, index: i,
   };
-  blobGroup.add(mesh);
-  blobs.push(mesh);
+  rack.add(group);
+  modules.push(group);
 });
 
-// Soft clay bean behind the hero text for depth (decorative, not clickable)
-const bean = new THREE.Mesh(
-  new THREE.TorusKnotGeometry(1.1, 0.42, 160, 24),
-  new THREE.MeshStandardMaterial({ color: 0xc7d2fe, roughness: 0.6 })
-);
-bean.position.set(9, 2, -6);
-scene.add(bean);
-
-/* ---------- Camera path driven by scroll ---------- */
-// One keypoint per chapter: camera position + look-at target
-const path = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(-2, 1, 21),     // 00 hero (blobs sit behind the text)
-  new THREE.Vector3(-5, 1.2, 6),    // 01 about
-  new THREE.Vector3(3, -0.6, 16),   // 02 career (highlighted, outside the orb ring)
-  new THREE.Vector3(0, 3.2, 12),    // 03 builds
-  new THREE.Vector3(-3, 0, 7),      // 04 education
-  new THREE.Vector3(0, 0, 5),       // 05 contact
-]);
-const lookPath = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 0, 0),
-  new THREE.Vector3(-2, 0, 0),
-  new THREE.Vector3(0, 0, -6),
-  new THREE.Vector3(0, 0, 0),
-  new THREE.Vector3(-2, 0, -2),
-  new THREE.Vector3(0, 0, -2),
-]);
-
-const chapters = [...document.querySelectorAll('.chapter')];
-let progress = 0; // 0..1 across chapters, float
-function computeProgress() {
-  const y = window.scrollY + window.innerHeight * 0.5;
-  let idx = 0;
-  for (let i = 0; i < chapters.length; i++) {
-    const top = chapters[i].offsetTop;
-    if (y >= top) idx = i;
-  }
-  const top = chapters[idx].offsetTop;
-  const h = chapters[idx].offsetHeight;
-  const frac = Math.min(Math.max((y - top) / h, 0), 1);
-  return { idx, t: (idx + frac) / (chapters.length - 1) };
-}
-
-// HUD
-const hudLinks = [...document.querySelectorAll('.hud-list a')];
-const hudIndex = document.getElementById('hud-index');
-const hudBar = document.getElementById('hud-bar');
-function updateHud(idx, t) {
-  hudIndex.textContent = `0${idx} / 0${chapters.length - 1}`;
-  hudLinks.forEach((a, i) => a.classList.toggle('active', i === idx));
-  hudBar.style.height = `${Math.min(Math.max(t, 0), 1) * 100}%`;
-}
-
-/* ---------- Blob hover + click ---------- */
-const label = document.getElementById('orb-label');
+/* ---------- Pointer ---------- */
+const labelEl = document.getElementById('orb-label');
 const ray = new THREE.Raycaster();
 const pointer = new THREE.Vector2(9, 9);
+const parallax = new THREE.Vector2(0, 0);
 let hovered = null;
 if (finePointer) {
   window.addEventListener('pointermove', (e) => {
     pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    label.style.left = e.clientX + 'px';
-    label.style.top = e.clientY + 'px';
+    labelEl.style.left = e.clientX + 'px';
+    labelEl.style.top = e.clientY + 'px';
   });
 }
-// Clicks on empty space reach the scene; check which blob (if any) is under the cursor
 window.addEventListener('click', (e) => {
-  if (e.target.closest('a, button, .glass, .card')) return;
+  if (e.target.closest('a, button, input, .block, .card, .palette')) return;
   ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
-  const hit = ray.intersectObjects(blobs, false)[0];
-  if (hit) window.open(hit.object.userData.url, '_blank', 'noopener');
+  const hit = ray.intersectObjects(modules.map((m) => m.userData.hit), false)[0];
+  if (hit) window.open(hit.object.parent.userData.url, '_blank', 'noopener');
 });
 
-/* ---------- Resize + loop ---------- */
+/* ---------- Scroll: turntable + exploded view ---------- */
+let scrollT = 0; // smoothed 0..1 across the page
+function scrollProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  return max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+}
+
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
@@ -206,59 +269,87 @@ resize();
 addEventListener('resize', resize);
 
 const clock = new THREE.Clock();
-const camPos = new THREE.Vector3();
-const lookAt = new THREE.Vector3();
 let visible = true;
 document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+
+// Critically damped spring step: smooth start and stop without overshoot
+function spring(pos, vel, target, dt, k = 120) {
+  const c = 2 * Math.sqrt(k);
+  const acc = k * (target - pos) - c * vel;
+  vel += acc * dt;
+  pos += vel * dt;
+  return [pos, vel];
+}
 
 function frame() {
   requestAnimationFrame(frame);
   if (!visible) return;
-  const t = clock.getElapsedTime();
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
 
-  const { idx, t: p } = computeProgress();
-  progress += (p - progress) * 0.08;
-  updateHud(idx, progress);
+  // Camera drifts with the pointer
+  parallax.x += (pointer.x * 0.5 - parallax.x) * 0.05;
+  parallax.y += (pointer.y * 0.3 - parallax.y) * 0.05;
+  camera.position.set(parallax.x, 1.5 + parallax.y, 15);
+  camera.lookAt(aim);
 
-  if (reduceMotion) {
-    camera.position.set(-2, 1, 21);
-    camera.lookAt(0, 0, 0);
-  } else {
-    path.getPoint(progress, camPos);
-    lookPath.getPoint(progress, lookAt);
-    camera.position.lerp(camPos, 0.12);
-    camera.lookAt(lookAt);
+  // 1) Draw-on with a scan line; once done, the dimension line fades in
+  const p = reduceMotion ? 1 : Math.min(t / DRAW_SECONDS, 1);
+  const eased = 1 - Math.pow(1 - p, 2);
+  rackGeo.setDrawRange(0, Math.floor(eased * rackVertexCount));
+  const scanY = RACK_BOTTOM + eased * (RACK_TOP - RACK_BOTTOM);
+  scanLine.position.y = scanY;
+  scanLine.visible = p < 1;
+  dimMat.opacity += ((p >= 1 ? 0.7 : 0) - dimMat.opacity) * 0.06;
 
-    blobs.forEach((b) => {
-      const { base, phase, dirs, pos } = b.userData;
-      b.position.y = base.y + Math.sin(t * 1.1 + phase) * 0.3;
-      b.rotation.y = t * 0.2 + phase;
-      // Breathe: each vertex pushes in/out along its own direction, so the blob wobbles like soft clay
-      for (let i = 0; i < pos.count; i++) {
-        const x = dirs[i * 3], y = dirs[i * 3 + 1], z = dirs[i * 3 + 2];
-        const k = 1 + 0.08 * Math.sin(x * 3 + t * 1.6 + phase) * Math.cos(y * 3 - t * 1.2) * Math.sin(z * 2 + t);
-        pos.array[i * 3] = x * k;
-        pos.array[i * 3 + 1] = y * k;
-        pos.array[i * 3 + 2] = z * k;
-      }
-      pos.needsUpdate = true;
-    });
-    bean.rotation.x = t * 0.15;
-    bean.rotation.y = t * 0.2;
-    bean.position.y = 2 + Math.sin(t * 0.8) * 0.4;
-  }
+  // 2) Scroll: the rack turns and the modules explode outward from it
+  scrollT += (scrollProgress() - scrollT) * 0.08;
+  const explode = reduceMotion ? 0 : Math.sin(Math.min(scrollT * 1.4, 1) * Math.PI / 2);
+  rack.rotation.y = reduceMotion ? 0 : scrollT * Math.PI * 1.2 + parallax.x * 0.15;
+  rack.position.y = reduceMotion ? 0 : Math.sin(t * 0.7) * 0.08;
 
-  // Hover detection on blobs
+  // 3) Modules: exploded offset from scroll, plus a spring pop on hover
+  const callout = CALLOUT.clone();
+  modules.forEach((m) => {
+    const d = m.userData;
+    const isHot = m === hovered;
+    const spread = explode * (d.index - (modules.length - 1) / 2) * 0.2; // fan out vertically
+    const targetPos = (isHot ? 1.2 : 0) + explode * 1.4;
+    [d.pos, d.vel] = spring(d.pos, d.vel, targetPos, dt);
+    d.hot += ((isHot ? 1 : 0) - d.hot) * 0.18;
+    m.position.set(d.base.x, d.base.y + spread, d.base.z + d.pos);
+
+    d.edges.material.color.setRGB(
+      (0xe9 + (0xff - 0xe9) * d.hot) / 255,
+      (0xf1 + (0xd1 - 0xf1) * d.hot) / 255,
+      (0xff + (0x66 - 0xff) * d.hot) / 255
+    );
+
+    const active = d.hot > 0.05;
+    d.leader.visible = active;
+    d.packet.visible = active;
+    if (active) {
+      const start = new THREE.Vector3(d.base.x + 1.2, d.base.y + spread, d.base.z + d.pos).applyMatrix4(rack.matrixWorld);
+      const end = callout.clone();
+      end.y = start.y;
+      const reach = Math.min(d.hot, 1);
+      d.leader.geometry.setFromPoints([start, start.clone().lerp(end, reach)]);
+      // Packet rides along the leader, looping
+      const along = (t * 0.6 + d.index * 0.2) % 1;
+      d.packet.position.copy(start).lerp(end, along * reach);
+    }
+  });
+
   if (finePointer && !reduceMotion) {
     ray.setFromCamera(pointer, camera);
-    const hits = ray.intersectObjects(blobs, false);
-    hovered = hits.length ? hits[0].object : null;
+    const hit = ray.intersectObjects(modules.map((m) => m.userData.hit), false)[0];
+    hovered = hit ? hit.object.parent : null;
     document.body.style.cursor = hovered ? 'pointer' : '';
     if (hovered) {
-      label.textContent = hovered.userData.name + ' →';
-      label.classList.add('on');
+      labelEl.textContent = '▶ ' + hovered.userData.name.toUpperCase() + ' · OPEN IN DEVTOOLS';
+      labelEl.classList.add('on');
     } else {
-      label.classList.remove('on');
+      labelEl.classList.remove('on');
     }
   }
 

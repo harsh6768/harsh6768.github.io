@@ -3,102 +3,119 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Harsh Chaurasiya — Software Engineer. Backend, payments and DevOps." />
-    <title>Harsh Chaurasiya — Software Engineer</title>
+    <title>Harsh Chaurasiya: founder of DevTools</title>
+    <meta name="description" content="Harsh Chaurasiya builds payment backends at PhonePe and DevTools (yourtoolkit.in), a free, local-first toolkit of 70 browser utilities for developers." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Harsh Chaurasiya, founder of DevTools" />
+    <meta property="og:description" content="Payment backends at PhonePe. DevTools: every small dev tool, one tab away." />
+    <meta property="og:url" content="https://harsh6768.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f2c69" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317408f'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23e9f1ff' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23ffd166' text-anchor='middle'%3EHC%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="cursor-glow" aria-hidden="true"></div>
     <div class="orb-label" id="orb-label" aria-hidden="true"></div>
 
-    <!-- Chapter HUD -->
-    <aside class="hud" aria-label="Chapters">
-      <div class="hud-index mono" id="hud-index">00 / 05</div>
-      <ol class="hud-list">
-        <li><a href="#hero" data-ch="hero">Intro</a></li>
-        <li><a href="#about" data-ch="about">About</a></li>
-        <li><a href="#experience" data-ch="experience">Career</a></li>
-        <li><a href="#projects" data-ch="projects">Builds</a></li>
-        <li><a href="#education-chapter" data-ch="education">Education</a></li>
-        <li><a href="#contact" data-ch="contact">Contact</a></li>
-      </ol>
-      <div class="hud-bar"><span id="hud-bar"></span></div>
-    </aside>
+    <header class="top">
+      <a href="#top" class="logo">HC / REV-B</a>
+      <nav aria-label="Sections">
+        <a href="#product">DevTools</a>
+        <a href="#builds">Builds</a>
+        <a href="#record">Track record</a>
+        <a href="#contact">Contact</a>
+        <button class="kbd-hint" type="button" id="open-palette" aria-label="Search this page"><kbd id="mod-key">⌘</kbd><kbd>K</kbd></button>
+      </nav>
+    </header>
 
-    <main>
-      <!-- 00 HERO -->
-      <section id="hero" class="chapter hero" data-chapter="0">
-        <p class="mono kicker">[ 00 ] Software Engineer · Bangalore</p>
+    <main id="main">
+      <section id="top" class="sheet hero">
+        <p class="meta">DWG NO. HC-002 · FOUNDER, DEVTOOLS</p>
         <h1>Harsh<br />Chaurasiya</h1>
-        <p class="typed mono"><span id="typed"></span><span class="caret">_</span></p>
-        <p class="lede">Building payment systems, backend services and the cloud infrastructure behind them.</p>
+        <p class="line" id="role"></p>
+        <p class="lede" id="headline"></p>
         <div class="actions">
-          <a href="#projects" class="btn solid">See builds</a>
-          <a href="#contact" class="btn">Contact</a>
+          <a class="btn solid" id="hero-open" href="#">Open DevTools</a>
+          <a class="btn" href="#product">How it works</a>
         </div>
-        <p class="scroll mono">scroll to fly →</p>
+        <p class="hint">Each module in the rack is a DevTools category. Hover one.</p>
       </section>
 
-      <!-- 01 ABOUT -->
-      <section id="about" class="chapter panel-left" data-chapter="1">
-        <div class="glass">
-          <p class="mono kicker">[ 01 ]</p>
-          <h2 class="section-title">About</h2>
-          <p class="lede" id="about-text"></p>
-          <p class="mono kicker skills-head">[ Skills &amp; Languages ]</p>
-          <div class="chips" id="chips"></div>
+      <section id="product" class="sheet right">
+        <div class="block wide product">
+          <p class="meta" id="product-meta"></p>
+          <div class="product-grid">
+            <div>
+              <h2 id="v-name"></h2>
+              <p class="tagline" id="v-tagline"></p>
+              <p class="body" id="v-summary"></p>
+              <ul class="features" id="v-features"></ul>
+              <div class="actions">
+                <a class="btn solid" id="v-open" href="#">Open DevTools</a>
+                <a class="btn" id="v-repo" href="#">Read the source</a>
+              </div>
+            </div>
+            <div>
+              <table class="spec" aria-label="DevTools at a glance">
+                <tbody id="spec"></tbody>
+              </table>
+              <div class="palette" role="search">
+                <div class="palette-input">
+                  <span aria-hidden="true">&gt;</span>
+                  <label class="sr-only" for="q">Search this page, my projects and DevTools</label>
+                  <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Try it: type kafka, stripe or json"
+                    role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" />
+                </div>
+                <ul id="results" role="listbox" aria-label="Results"></ul>
+                <p class="palette-foot" aria-hidden="true"><span>↑↓ move</span><span>↵ open</span><span>Same shortcut as DevTools</span></p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 02 EXPERIENCE -->
-      <section id="experience" class="chapter panel-right" data-chapter="2">
-        <div class="glass featured">
-          <span class="badge mono">Featured</span>
-          <p class="mono kicker">[ 02 ]</p>
-          <h2 class="section-title">Career</h2>
-          <ol class="timeline" id="timeline"></ol>
-        </div>
-      </section>
-
-      <!-- 03 PROJECTS -->
-      <section id="projects" class="chapter" data-chapter="3">
-        <div class="glass wide">
-          <p class="mono kicker">[ 03 ] · hover the blobs in 3D or pick below</p>
-          <h2 class="section-title">Builds</h2>
+      <section id="builds" class="sheet">
+        <div class="block wide">
+          <p class="meta">SHEET 02 · OTHER BUILDS</p>
           <div class="cards" id="cards"></div>
         </div>
       </section>
 
-      <!-- 04 EDUCATION -->
-      <section id="education-chapter" class="chapter panel-left" data-chapter="4">
-        <div class="glass">
-          <p class="mono kicker">[ 04 ]</p>
-          <h2 class="section-title">Education</h2>
-          <ol class="timeline" id="education"></ol>
+      <section id="record" class="sheet right">
+        <div class="block wide">
+          <p class="meta">SHEET 03 · TRACK RECORD</p>
+          <table class="revs">
+            <thead><tr><th scope="col">Rev</th><th scope="col">Years</th><th scope="col">Where</th><th scope="col">What I shipped</th></tr></thead>
+            <tbody id="revs"></tbody>
+          </table>
+          <div class="stack">
+            <p class="meta">SPEC · STACK</p>
+            <div class="chips" id="chips"></div>
+            <p class="also" id="also"></p>
+          </div>
+          <p class="note" id="edu"></p>
         </div>
       </section>
 
-      <!-- 05 CONTACT -->
-      <section id="contact" class="chapter contact" data-chapter="5">
-        <div class="glass">
-          <p class="mono kicker">[ 05 ]</p>
-          <h2 class="section-title big">Let's build<br />something.</h2>
-          <div class="actions">
-            <a class="btn solid" href="https://github.com/harsh6768" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" id="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
+      <section id="contact" class="sheet center">
+        <div class="block">
+          <p class="meta">SHEET 04 · CONTACT</p>
+          <h2>Issued for<br />construction.</h2>
+          <p class="body">Building something in payments, developer tooling or infrastructure? I'd like to hear about it.</p>
+          <div class="actions center" id="contact-actions"></div>
         </div>
-        <p class="mono foot">© <span id="year"></span> Harsh Chaurasiya</p>
+        <p class="foot">© <span id="year"></span> Harsh Chaurasiya, <span id="loc"></span> · <a href="./styles/" id="styles-link">Other designs</a></p>
       </section>
     </main>
 
-    <script type="module" src="main.js?v=clay3"></script>
+    <script type="module" src="main.js"></script>
   </body>
 </html>
