@@ -13,7 +13,7 @@ main.js           Primary design script
 data.js           Shared content: profile, experience, education, projects, skills
 styles/
   index.html      Gallery page listing every design at /styles/
-  founder/        Founder design (current primary)
+  founder/        Founder design on the blueprint look (current primary)
   clay/           Clay design
   glass/          Glassmorphism design
   collage/        Collage design

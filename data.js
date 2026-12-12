@@ -18,6 +18,7 @@ export const experience = [
     role: 'Software Engineer', company: 'PhonePe', period: 'Apr 2022 – Present · Bangalore',
     points: [],
     skills: 'Dropwizard, Java and +5 skills',
+    oneLine: 'Backend services for payments, in Java and Dropwizard.',
   },
   {
     role: 'Software Engineer', company: 'EWar Games', period: 'Mar 2021 – Apr 2022 · Bangalore',
@@ -29,6 +30,7 @@ export const experience = [
       'Collaborated with cross-functional teams to deliver scalable backend features and production enhancements.',
     ],
     skills: 'JavaScript, Node.js and +3 skills',
+    oneLine: 'KYC backend, a real-time leaderboard, an affiliate program and a WebSocket game server.',
   },
   {
     role: 'Software Engineer', company: 'True Tech Professionals', period: 'Jun 2020 – Mar 2021 · Panchkula, India',
@@ -39,11 +41,13 @@ export const experience = [
       'Worked closely with stakeholders to deliver production-ready features.',
     ],
     skills: 'Node.js, AWS and +5 skills',
+    oneLine: 'REST APIs and React front ends for Island Point, and ML word suggestions for Reka.',
   },
   {
     role: 'Intern, Backend Developer', company: 'JungleWorks', period: 'Jun 2019 – Jun 2020 · Chandigarh, India',
     points: [],
     skills: 'Node.js, AWS and +2 skills',
+    oneLine: 'Backend internship: Node.js services on AWS.',
   },
   {
     role: 'Freelance Graphic Designer', company: 'Self-paced', period: 'Oct 2016 – Jan 2020',
