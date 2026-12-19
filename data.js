@@ -127,3 +127,23 @@ export const padharoji = {
   ],
   functions: ['Roka', 'Mehendi', 'Haldi', 'Sangeet', 'Baraat', 'Pheras', 'Vidaai', 'Reception'],
 };
+
+// The résumé, shown on the page for people who don't want to download the PDF.
+export const resume = {
+  title: 'Software Engineer · Backend Engineer · Java · Distributed Systems',
+  summary:
+    'Backend Software Engineer with 5+ years of experience designing and building scalable, high-performance distributed systems for consumer-facing applications. Experienced in Java, Dropwizard, Apache Kafka, MariaDB, Aerospike and Apache Druid. Proven expertise in backend architecture, event-driven systems, JVM performance optimization and real-time analytics.',
+  // Which entries of `experience` to show, by company name.
+  companies: ['PhonePe', 'EWar Games', 'True Tech Professionals'],
+  team: { PhonePe: 'Ads Platform & Engagement Service' },
+  skills: [
+    ['Languages', 'Java, SQL, JavaScript'],
+    ['Backend', 'Dropwizard, REST APIs, Microservices, JDBI, Hibernate'],
+    ['Messaging', 'Apache Kafka'],
+    ['Databases', 'MariaDB, Aerospike'],
+    ['Analytics & Search', 'Apache Druid, Lucene, Elasticsearch'],
+    ['Performance', 'JVM Tuning, Hystrix, Jetty'],
+    ['Tools', 'Git, Maven, Linux'],
+  ],
+  education: [['Bachelor of Technology (Computer Science & Engineering)', 'Lovely Professional University', '2016 – 2020']],
+};

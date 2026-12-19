@@ -42,7 +42,8 @@
       <a href="#work">Work <small>2</small></a>
       <a href="#builds">Builds <small>3</small></a>
       <a href="#contact">Contact <small>5</small></a>
-      <a id="resume-menu" download>Résumé <small>PDF</small></a>
+      <a href="#resume" data-cv>Résumé <small>view</small></a>
+      <a id="resume-menu" download>Download résumé <small>PDF</small></a>
     </nav>
 
     <main id="top">
@@ -70,6 +71,10 @@
             <span class="now-title"><span id="now-name"></span> <span class="arrow">→</span></span>
             <span class="now-sub mono" id="now-sub"></span>
           </a>
+          <button class="btn resume-view" type="button" data-cv>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            View résumé
+          </button>
           <a class="btn resume-btn" id="resume-hero" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
             Download résumé
@@ -182,10 +187,13 @@
               <a class="email" id="c-email"></a>
               <button class="copy" id="c-copy" type="button">Copy</button>
             </div>
-            <a class="btn solid resume-btn" id="resume-contact" download>
+            <div class="actions cv-pair">
+              <a class="btn solid resume-btn" id="resume-contact" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
               Download résumé <span class="r-meta">PDF</span>
             </a>
+            <button class="btn resume-view" type="button" data-cv>View résumé</button>
+            </div>
             <p class="c-label mono">Elsewhere</p>
             <div class="actions" id="contact-actions"></div>
             <p class="c-note" id="c-loc"></p>
@@ -215,6 +223,23 @@
       <a id="styles-link">Other styles</a>
       <a href="#top">Back to top ↑</a>
     </footer>
+
+    <dialog class="cv" id="cv" aria-labelledby="cv-name">
+      <div class="cv-bar">
+        <span class="mono">Résumé</span>
+        <div class="cv-actions">
+          <a class="btn solid" id="cv-dl" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download PDF
+          </a>
+          <button class="btn" id="cv-print" type="button">Print</button>
+          <button class="icon-btn" id="cv-close" type="button" aria-label="Close résumé">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <article class="cv-page" id="cv-page"></article>
+    </dialog>
 
     <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg>

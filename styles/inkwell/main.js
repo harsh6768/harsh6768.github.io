@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji } from '../../data.js';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -337,3 +337,42 @@ document.fonts?.ready.then(layoutInk);
 layoutInk();
 new ResizeObserver(layoutInk).observe(main);
 requestAnimationFrame(drawInk);
+
+/* ---------- Résumé viewer ---------- */
+const cv = $('cv');
+const jobs = experience.filter((e) => resume.companies.includes(e.company));
+$('cv-page').innerHTML = `
+  <header class="cv-head">
+    <h2 id="cv-name">${esc(profile.name)}</h2>
+    <p class="cv-title">${esc(resume.title)}</p>
+    <p class="cv-contact">${esc(profile.location)} · <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> ·
+      <a href="${esc(profile.linkedin)}" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub</a></p>
+  </header>
+  <section><h3>Summary</h3><p>${esc(resume.summary)}</p></section>
+  <section><h3>Experience</h3>${jobs.map((e) => `
+    <div class="cv-job">
+      <div class="cv-row"><b>${esc(e.company)}</b><span>${esc(e.period.replace('Present', 'present'))}</span></div>
+      <p class="cv-role">${esc(e.role)}${resume.team[e.company] ? ` · ${esc(resume.team[e.company])}` : ''}</p>
+      <ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    </div>`).join('')}
+  </section>
+  <section><h3>Founder</h3>
+    <div class="cv-job"><div class="cv-row"><b>${esc(venture.name)}</b><span>${esc(venture.domain)}</span></div><p>${esc(venture.tagline)} ${esc(venture.summary)}</p></div>
+    <div class="cv-job"><div class="cv-row"><b>${esc(padharoji.name)}</b><span>${esc(padharoji.domain)}</span></div><p>${esc(padharoji.tagline)} Made for Indian weddings, from mehendi to vidaai.</p></div>
+  </section>
+  <section><h3>Skills</h3><dl class="cv-skills">${resume.skills.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
+  <section><h3>Education</h3>${resume.education.map(([deg, school, yrs]) => `<div class="cv-row"><b>${esc(deg)}</b><span>${esc(yrs)}</span></div><p class="cv-role">${esc(school)}</p>`).join('')}</section>`;
+const cvDl = $('cv-dl');
+cvDl.href = (location.pathname.includes('/styles/') ? '../../' : './') + profile.resume;
+cvDl.setAttribute('download', 'Harsh_Chaurasiya_Resume.pdf');
+const openCv = () => { if (!cv.open) { cv.showModal(); document.body.style.overflow = 'hidden'; } if (location.hash !== '#resume') history.replaceState(null, '', '#resume'); };
+const closeCv = () => { if (cv.open) cv.close(); };
+cv.addEventListener('close', () => { document.body.style.overflow = ''; if (location.hash === '#resume') history.replaceState(null, '', location.pathname + location.search); });
+cv.addEventListener('click', (e) => { if (e.target === cv) closeCv(); });
+$('cv-close').addEventListener('click', closeCv);
+$('cv-print').addEventListener('click', () => print());
+document.querySelectorAll('[data-cv]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); setMenu?.(false); openCv(); }));
+const fromHash = () => { if (location.hash === '#resume') openCv(); };
+addEventListener('hashchange', fromHash);
+fromHash();
