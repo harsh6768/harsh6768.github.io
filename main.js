@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261221';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -136,7 +136,7 @@ $('work-list').innerHTML = experience.map((e, i) => {
       <span class="plus" aria-hidden="true">${detail ? '+' : ''}</span>
     </button>
     <div class="more" id="job-${i}"><div>
-      ${e.points.length ? `<ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      ${e.points.length ? `<ul>${e.points.map((p) => `<li>${esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</li>`).join('')}</ul>` : ''}
       ${tags ? `<p class="tags mono">${esc(tags)}</p>` : ''}
     </div></div>
   </li>`;

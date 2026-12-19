@@ -21,11 +21,11 @@ export const experience = [
   {
     role: 'Software Engineer', company: 'PhonePe', period: 'Apr 2022 – Present · Bangalore',
     points: [
-      'Designed and built a high-throughput Ads and Engagement Service handling 60K+ requests a second, tracking ad impressions, clicks and engagement in real time.',
-      'Implemented ML-driven goal-seeking strategies that lifted campaign CTR by about 15% and cut over-delivery penalties by 20–25%.',
-      'Set up cross-data-center replication with SRE, using Kafka MirrorMaker, Aerospike XDR and Apache Druid, for highly available reporting.',
-      'Tuned Hystrix and Jetty thread pools to fix container OOMs and steady JVM memory in production.',
-      'Partnered with Product, Data Engineering and SRE to run low-latency services behind PhonePe Ads.',
+      'Designed and built a high-throughput Ads and Engagement Service handling **60K+ requests a second**, tracking ad impressions, clicks and engagement in real time.',
+      'Implemented ML-driven goal-seeking strategies that lifted campaign CTR by about **15%** and cut over-delivery penalties by **20–25%**.',
+      'Set up **cross-data-center replication** with SRE, using **Kafka MirrorMaker**, **Aerospike XDR** and **Apache Druid**, for highly available reporting.',
+      'Tuned **Hystrix and Jetty** thread pools to **fix container OOMs** and steady JVM memory in production.',
+      'Partnered with Product, Data Engineering and SRE to run **low-latency services** behind PhonePe Ads.',
     ],
     skills: 'Java, Dropwizard, Kafka, Aerospike, Apache Druid, MariaDB',
     oneLine: 'Ads and Engagement platform at 60K+ RPS, in Java, Kafka, Aerospike and Druid.',
@@ -33,10 +33,10 @@ export const experience = [
   {
     role: 'Software Engineer', company: 'EWar Games', period: 'Mar 2021 – Apr 2022 · Bangalore',
     points: [
-      'Designed and implemented backend architecture for the KYC module.',
-      'Developed the Daily Leaderboard feature for real-time ranking and reward distribution.',
-      'Designed and implemented the Affiliate Program for referral-based user acquisition.',
-      'Built a WebSocket-based game server for the 7 Up 7 Down multiplayer game, enabling real-time communication.',
+      'Designed and implemented backend architecture for the **KYC module**.',
+      'Developed the **Daily Leaderboard** feature for real-time ranking and reward distribution.',
+      'Designed and implemented the **Affiliate Program** for referral-based user acquisition.',
+      'Built a **WebSocket-based game server** for the 7 Up 7 Down multiplayer game, enabling real-time communication.',
       'Collaborated with cross-functional teams to deliver scalable backend features and production enhancements.',
     ],
     skills: 'JavaScript, Node.js and +3 skills',
@@ -45,9 +45,9 @@ export const experience = [
   {
     role: 'Software Engineer', company: 'True Tech Professionals', period: 'Jun 2020 – Mar 2021 · Panchkula, India',
     points: [
-      'Developed REST APIs and backend services for Island Point using Node.js and Express.js.',
-      'Built frontend components using React.js for business workflows.',
-      'Contributed to Reka by integrating ML-based word recommendations to improve communication accessibility.',
+      'Developed REST APIs and backend services for **Island Point** using **Node.js and Express.js**.',
+      'Built frontend components using **React.js** for business workflows.',
+      'Contributed to **Reka** by integrating **ML-based word recommendations** to improve communication accessibility.',
       'Worked closely with stakeholders to deliver production-ready features.',
     ],
     skills: 'Node.js, AWS and +5 skills',

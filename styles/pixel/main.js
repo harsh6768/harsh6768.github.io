@@ -14,7 +14,7 @@ document.getElementById('timeline').innerHTML = experience.map((e) => `
   <li>
     <h3>${e.role.toUpperCase()}</h3>
     <div class="meta">${e.company} · ${e.period}</div>
-    ${e.points.length ? `<ul>${e.points.map((p) => `<li>${p}</li>`).join('')}</ul>` : ''}
+    ${e.points.length ? `<ul>${e.points.map((p) => `<li>${p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</li>`).join('')}</ul>` : ''}
     ${e.skills ? `<p class="skills-line">${e.skills}</p>` : ''}
   </li>`).join('');
 
