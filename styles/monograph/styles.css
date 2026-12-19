@@ -461,3 +461,11 @@ a:hover .arrow { transform: translateX(4px); }
 }
 .cv-job li b { color: var(--ink); font-weight: 600; }
 .cv-role { color: var(--ink-2) !important; font-weight: 600; }
+
+/* ---------- Instagram QR ---------- */
+.qr { display: inline-flex; align-items: center; gap: 18px; margin-top: 28px; padding: 14px 20px 14px 14px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg-2); transition: border-color .25s, transform .3s var(--ease); }
+.qr:hover { border-color: var(--accent); transform: translateY(-2px); }
+.qr-code { width: 112px; height: 112px; padding: 8px; border-radius: 10px; background: #fff; color: #111; flex: none; }
+.qr-text { display: grid; gap: 4px; }
+.qr-text b { font-weight: 600; font-size: 15px; }
+.qr-text span { color: var(--accent); font-size: 14px; }
