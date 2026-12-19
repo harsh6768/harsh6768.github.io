@@ -17,7 +17,7 @@ for f in index.html styles.css main.js; do
 done
 
 # Variant files import ../../data.js; the root needs ./data.js
-sed -i.bak "s#from '../../data.js'#from './data.js'#" main.js
+sed -i.bak "s#from '../../data.js#from './data.js#" main.js
 rm -f main.js.bak
 
 echo "Primary style is now '$name'. Review with git diff, then commit."
