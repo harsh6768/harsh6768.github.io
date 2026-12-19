@@ -8,7 +8,7 @@ Live at **https://harsh6768.github.io**. Inspired by a "Royal pen portfolio" ree
 
 ## Build a portfolio like this
 
-Also available as a single file: [BUILD-GUIDE.md](BUILD-GUIDE.md).
+Also available as a single file: [BUILD-GUIDE.md](BUILD-GUIDE.md), or as a Word doc: [How-I-built-this-portfolio.docx](docs/How-I-built-this-portfolio.docx) (also linked in the site footer).
 
 You don't need to write code yourself. You need a GitHub account, an AI coding agent that can edit a repo (I used Claude Code on claude.ai, connected to GitHub), and about an evening. Below are the steps I followed, with prompts you can copy. Swap the `<…>` parts for your own details.
 
