@@ -13,6 +13,9 @@ main.js           Primary design script
 data.js           Shared content: profile, experience, education, projects, skills
 styles/
   index.html      Gallery page listing every design at /styles/
+  inkwell/        Ink on dot-grid paper, with a pen-written name and a scroll-drawn ink line (current primary)
+  monograph/      Warm editorial design with serif type and day/night themes
+  founder/        Founder design on the blueprint look
   clay/           Clay design
   glass/          Glassmorphism design
   collage/        Collage design
@@ -45,7 +48,12 @@ Then open:
 
 Everything you see on the page comes from [data.js](data.js):
 
-- `profile`: name, location, about text, LinkedIn URL
+- `profile`: name, location, about text, LinkedIn URL, plus `role`, `headline` and `email` used by the founder design
+- `venture`: the product you are building (name, URL, tagline, summary, features), shown first on the founder design
+- `padharoji`: your second product, shown as its own card on Inkwell and Monograph
+- `resume`: the on-page résumé (View résumé, or `/#resume`). Keep it in step with `resume/Harsh_Chaurasiya_Resume.pdf`, which the Download résumé buttons serve
+- `profile.instagram`: your personal Instagram URL; its contact button stays hidden while this is empty
+- `coreStack`: the few technologies you lead with; the rest of `skills` is listed after them
 - `experience`: roles, companies, periods, bullet points
 - `education`: schools, degrees, periods, details
 - `projects`: name, description, language, stars, GitHub URL, optional live URL
@@ -61,7 +69,7 @@ The primary design is the one served at the site root. To switch it, copy a styl
 scripts/set-primary.sh glass
 ```
 
-Valid names are `clay`, `glass`, `collage`, `planets`, `pixel`, `retro-vhs`, `blueprint`, `glyph-grid` and `liquid-glass`. The script copies that style's `index.html`, `styles.css` and `main.js` to the root, and it rewrites the data import path from `../../data.js` to `./data.js`.
+Valid names are `founder`, `clay`, `glass`, `collage`, `planets`, `pixel`, `retro-vhs`, `blueprint`, `glyph-grid` and `liquid-glass`. The script copies that style's `index.html`, `styles.css` and `main.js` to the root, and it rewrites the data import path from `../../data.js` to `./data.js`.
 
 After switching, review the change and commit it:
 
