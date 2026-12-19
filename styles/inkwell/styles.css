@@ -550,3 +550,4 @@ main { position: relative; }
 @media (min-width: 721px) { .hero-foot { flex-wrap: wrap; } }
 .hero-foot { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
 .hero-foot .lede { flex-basis: 100%; margin-bottom: 12px; }
+.hero-foot .lede { flex: 0 0 100%; max-width: 100%; padding-inline: max(0px, calc((100% - 600px) / 2)); }
