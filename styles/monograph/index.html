@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Harsh Chaurasiya: founder of DevTools and software engineer at PhonePe, Bangalore." />
+    <title>Harsh Chaurasiya: Founder of DevTools, engineer at PhonePe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a href="#top" class="mark" aria-label="Back to top">H<em>c</em></a>
+      <nav aria-label="Sections">
+        <a href="#venture">DevTools</a>
+        <a href="#work">Work</a>
+        <a href="#builds">Builds</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="clock mono"><span class="dot"></span><span id="loc"></span> · <span id="clock">--:--</span></p>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero wrap">
+        <p class="eyebrow mono reveal"><span id="name"></span> &nbsp;/&nbsp; <span id="role"></span></p>
+        <h1 class="reveal">
+          I build the quiet <em>infrastructure</em><br class="br-lg" />
+          behind money, and the <em>tools</em><br class="br-lg" />
+          developers reach for.
+        </h1>
+        <div class="hero-foot reveal">
+          <p class="lede" id="headline"></p>
+          <a class="now" id="now" href="#venture">
+            <span class="now-tag mono"><span class="live"></span>Now shipping</span>
+            <span class="now-title"><span id="now-name"></span> <span class="arrow">→</span></span>
+            <span class="now-sub mono" id="now-sub"></span>
+          </a>
+        </div>
+        <dl class="facts reveal" id="facts"></dl>
+      </section>
+
+      <!-- VENTURE -->
+      <section id="venture" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num mono">01</span>
+          <h2>The <em>venture</em></h2>
+          <p class="sec-note mono" id="v-status"></p>
+        </header>
+
+        <div class="venture reveal">
+          <div class="v-copy">
+            <h3 id="v-name"></h3>
+            <p class="v-tagline" id="v-tagline"></p>
+            <p class="v-summary" id="v-summary"></p>
+            <ul class="v-features" id="v-features"></ul>
+            <div class="actions">
+              <a class="btn solid" id="v-open">Open <span id="v-domain"></span> <span class="arrow">↗</span></a>
+              <a class="btn" id="v-repo">Read the source</a>
+            </div>
+          </div>
+
+          <figure class="demo" aria-label="A working sample: JSON formatter">
+            <div class="demo-bar mono">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span>json-formatter</span>
+              <span class="demo-hint">try editing →</span>
+            </div>
+            <div class="demo-body">
+              <label class="sr" for="demo-in">Minified JSON</label>
+              <textarea id="demo-in" class="mono" spellcheck="false" rows="3"></textarea>
+              <pre id="demo-out" class="mono" aria-live="polite"></pre>
+            </div>
+            <figcaption class="mono">One of 70 tools. Runs here, in your browser, same as on the site.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="cats reveal" id="v-cats"></ul>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num mono">02</span>
+          <h2>Selected <em>work</em></h2>
+          <p class="sec-note mono">Click a row for detail</p>
+        </header>
+        <ol class="work" id="work-list"></ol>
+      </section>
+
+      <!-- BUILDS -->
+      <section id="builds" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num mono">03</span>
+          <h2>Other <em>builds</em></h2>
+          <p class="sec-note mono">Open source on GitHub</p>
+        </header>
+        <div class="builds" id="builds-grid"></div>
+      </section>
+
+      <!-- STACK -->
+      <section class="stack" aria-label="Stack">
+        <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+        <p class="wrap stack-core reveal"><span class="mono">Core stack</span> <span id="core"></span></p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num mono">04</span>
+          <h2><em>Education</em></h2>
+        </header>
+        <ol class="edu" id="edu"></ol>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact wrap">
+        <p class="eyebrow mono reveal">05 &nbsp;/&nbsp; Contact</p>
+        <h2 class="reveal">Let’s build something <em>useful.</em></h2>
+        <div class="actions reveal" id="contact-actions"></div>
+      </section>
+    </main>
+
+    <footer class="foot wrap mono">
+      <span>© <span id="year"></span> Harsh Chaurasiya</span>
+      <a id="styles-link">Other styles</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
