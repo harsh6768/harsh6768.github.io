@@ -5,7 +5,9 @@ export const profile = {
   github: 'https://github.com/harsh6768',
   linkedin: 'https://www.linkedin.com/in/harsh6768/',
   // Shown as a copyable address on the founder design. Leave empty to hide it.
-  email: '',
+  email: 'harshchaurasiya6768@gmail.com',
+  // Your personal Instagram profile URL. Leave empty to hide it.
+  instagram: '',
   role: 'Founder of DevTools and Padharoji, software engineer at PhonePe',
   headline: 'I build the payment backends that move money at PhonePe, and DevTools, a toolkit for the small jobs developers do fifty times a day.',
   about:

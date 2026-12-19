@@ -170,7 +170,34 @@
         <svg class="scribble" viewBox="0 0 300 20" aria-hidden="true"><path d="M3 14 C 60 4, 120 18, 180 9 S 270 6, 297 12"/></svg>
         <p class="eyebrow mono reveal">05 &nbsp;/&nbsp; Contact</p>
         <h2 class="reveal">Let’s build something <em>useful.</em></h2>
-        <div class="actions reveal" id="contact-actions"></div>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="c-label mono">Email</p>
+            <div class="email-row">
+              <a class="email" id="c-email"></a>
+              <button class="copy" id="c-copy" type="button">Copy</button>
+            </div>
+            <p class="c-label mono">Elsewhere</p>
+            <div class="actions" id="contact-actions"></div>
+            <p class="c-note" id="c-loc"></p>
+          </div>
+          <form class="c-form reveal" id="c-form" novalidate>
+            <p class="c-label mono">Write to me</p>
+            <label>Your name<input id="f-name" name="name" autocomplete="name" required /></label>
+            <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
+            <label>What’s it about?
+              <select id="f-topic" name="topic">
+                <option>A job or project</option>
+                <option>DevTools</option>
+                <option>Padharoji</option>
+                <option>Just saying hi</option>
+              </select>
+            </label>
+            <label>Message<textarea id="f-msg" name="message" rows="4" required></textarea></label>
+            <button class="btn solid" type="submit">Send message <span class="arrow">→</span></button>
+            <p class="c-hint" id="f-hint" aria-live="polite">Opens your email app with the message ready to send.</p>
+          </form>
+        </div>
       </section>
     </main>
 
