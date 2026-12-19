@@ -7,7 +7,7 @@ export const profile = {
   // Shown as a copyable address on the founder design. Leave empty to hide it.
   email: 'harshchaurasiya6768@gmail.com',
   // Your personal Instagram profile URL. Leave empty to hide it.
-  instagram: '',
+  instagram: 'https://www.instagram.com/_harsh.chaurasiya_/',
   // Résumé PDF, relative to the site root.
   resume: 'resume/Harsh_Chaurasiya_Resume.pdf',
   role: 'Founder of DevTools and Padharoji, software engineer at PhonePe',
