@@ -8,8 +8,10 @@ export const profile = {
   email: 'harshchaurasiya6768@gmail.com',
   // Your personal Instagram profile URL. Leave empty to hide it.
   instagram: '',
+  // Résumé PDF, relative to the site root.
+  resume: 'resume/Harsh_Chaurasiya_Resume.pdf',
   role: 'Founder of DevTools and Padharoji, software engineer at PhonePe',
-  headline: 'I build the payment backends that move money at PhonePe, and DevTools, a toolkit for the small jobs developers do fifty times a day.',
+  headline: 'Backend engineer with 5+ years in Java and distributed systems. At PhonePe I build the Ads and Engagement service, handling 60K+ requests a second. On the side I run DevTools and Padharoji.',
   about:
     'Backend developer and DevOps engineer based in Bangalore, currently at PhonePe. I build REST and event-driven APIs, payment and ride-booking flows, and the infrastructure that ships them: AWS, Docker, CI/CD and Kubernetes.',
 };
@@ -18,9 +20,15 @@ export const profile = {
 export const experience = [
   {
     role: 'Software Engineer', company: 'PhonePe', period: 'Apr 2022 – Present · Bangalore',
-    points: [],
-    skills: 'Dropwizard, Java and +5 skills',
-    oneLine: 'Backend services for payments, in Java and Dropwizard.',
+    points: [
+      'Designed and built a high-throughput Ads and Engagement Service handling 60K+ requests a second, tracking ad impressions, clicks and engagement in real time.',
+      'Implemented ML-driven goal-seeking strategies that lifted campaign CTR by about 15% and cut over-delivery penalties by 20–25%.',
+      'Set up cross-data-center replication with SRE, using Kafka MirrorMaker, Aerospike XDR and Apache Druid, for highly available reporting.',
+      'Tuned Hystrix and Jetty thread pools to fix container OOMs and steady JVM memory in production.',
+      'Partnered with Product, Data Engineering and SRE to run low-latency services behind PhonePe Ads.',
+    ],
+    skills: 'Java, Dropwizard, Kafka, Aerospike, Apache Druid, MariaDB',
+    oneLine: 'Ads and Engagement platform at 60K+ RPS, in Java, Kafka, Aerospike and Druid.',
   },
   {
     role: 'Software Engineer', company: 'EWar Games', period: 'Mar 2021 – Apr 2022 · Bangalore',
@@ -75,7 +83,7 @@ export const projects = [
 
 export const skills = [
   'Node.js', 'JavaScript', 'Java', 'Python', 'Dart / Flutter', 'Dropwizard', 'Express', 'Fastify',
-  'MongoDB', 'MySQL', 'Aerospike', 'Kafka', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Grafana', 'Stripe', 'GraphQL',
+  'MongoDB', 'MySQL', 'MariaDB', 'Aerospike', 'Kafka', 'Apache Druid', 'Elasticsearch', 'Hystrix', 'Jetty', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Grafana', 'Stripe', 'GraphQL',
 ];
 
 // The product you are building. Used by the founder design.
@@ -100,7 +108,7 @@ export const venture = {
 };
 
 // The handful of tools you would be hired for. The full list is in `skills`.
-export const coreStack = ['Java', 'Dropwizard', 'Node.js', 'Kafka', 'AWS', 'Kubernetes'];
+export const coreStack = ['Java', 'Dropwizard', 'Kafka', 'Aerospike', 'Apache Druid', 'JVM tuning'];
 
 // Second product: Padharoji, for Indian weddings.
 export const padharoji = {

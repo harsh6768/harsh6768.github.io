@@ -407,3 +407,9 @@ a:hover .arrow { transform: translateX(4px); }
 .c-form .btn { justify-self: start; cursor: pointer; font-family: var(--sans); }
 .c-hint { color: var(--muted); font-size: 13px; }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.resume-btn svg { width: 17px; height: 17px; }
+.resume-btn .r-meta { font: 500 10px var(--mono); letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--bg) 18%, transparent); }
+#resume-contact { margin-bottom: 36px; }
+.hero-foot .resume-btn { align-self: center; }
+@media (min-width: 721px) { .hero-foot { flex-wrap: wrap; } }
