@@ -469,3 +469,6 @@ a:hover .arrow { transform: translateX(4px); }
 .qr-text { display: grid; gap: 4px; }
 .qr-text b { font-weight: 600; font-size: 15px; }
 .qr-text span { color: var(--accent); font-size: 14px; }
+
+/* Highlighted words in work details */
+.job .more li b { color: var(--ink); font-weight: 500; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 30%, transparent) 60%); padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
