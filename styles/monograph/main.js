@@ -290,29 +290,25 @@ if (!reduceMotion) {
 
 /* ---------- Résumé viewer ---------- */
 const cv = $('cv');
-const jobs = experience.filter((e) => resume.companies.includes(e.company));
+const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const r = resume;
 $('cv-page').innerHTML = `
   <header class="cv-head">
-    <h2 id="cv-name">${esc(profile.name)}</h2>
-    <p class="cv-title">${esc(resume.title)}</p>
-    <p class="cv-contact">${esc(profile.location)} · <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> ·
-      <a href="${esc(profile.linkedin)}" target="_blank" rel="noopener">LinkedIn</a> ·
-      <a href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub</a></p>
+    <h2 id="cv-name">${esc(r.name)}</h2>
+    <p class="cv-title">${esc(r.title)}</p>
+    <p class="cv-contact">${r.contact.map(([t, href]) => href ? `<a href="${esc(href)}">${esc(t)}</a>` : esc(t)).join(' | ')}</p>
+    <p class="cv-contact">${r.links.map(([k, t, href]) => `${esc(k)}: <a href="${esc(href)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' | ')}</p>
   </header>
-  <section><h3>Summary</h3><p>${esc(resume.summary)}</p></section>
-  <section><h3>Experience</h3>${jobs.map((e) => `
+  <section><h3>Professional Summary</h3><p>${esc(r.summary)}</p></section>
+  <section><h3>Professional Experience</h3>${r.experience.map((e) => `
     <div class="cv-job">
-      <div class="cv-row"><b>${esc(e.company)}</b><span>${esc(e.period.replace('Present', 'present'))}</span></div>
-      <p class="cv-role">${esc(e.role)}${resume.team[e.company] ? ` · ${esc(resume.team[e.company])}` : ''}</p>
-      <ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      <div class="cv-row"><b>${esc(e.company)} — ${esc(e.role)}</b><span>${esc(e.period)} | ${esc(e.place)}</span></div>
+      ${e.team ? `<p class="cv-role">${esc(e.team)}</p>` : ''}
+      <ul>${e.points.map((p) => `<li>${bold(p)}</li>`).join('')}</ul>
     </div>`).join('')}
   </section>
-  <section><h3>Founder</h3>
-    <div class="cv-job"><div class="cv-row"><b>${esc(venture.name)}</b><span>${esc(venture.domain)}</span></div><p>${esc(venture.tagline)} ${esc(venture.summary)}</p></div>
-    <div class="cv-job"><div class="cv-row"><b>${esc(padharoji.name)}</b><span>${esc(padharoji.domain)}</span></div><p>${esc(padharoji.tagline)} Made for Indian weddings, from mehendi to vidaai.</p></div>
-  </section>
-  <section><h3>Skills</h3><dl class="cv-skills">${resume.skills.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
-  <section><h3>Education</h3>${resume.education.map(([deg, school, yrs]) => `<div class="cv-row"><b>${esc(deg)}</b><span>${esc(yrs)}</span></div><p class="cv-role">${esc(school)}</p>`).join('')}</section>`;
+  <section><h3>Technical Skills</h3><dl class="cv-skills">${r.skills.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
+  <section><h3>Education</h3>${r.education.map(([deg, school, yrs]) => `<div class="cv-row"><b>${esc(deg)}</b></div><p class="cv-role">${esc(school)} | ${esc(yrs)}</p>`).join('')}</section>`;
 const cvDl = $('cv-dl');
 cvDl.href = (location.pathname.includes('/styles/') ? '../../' : './') + profile.resume;
 cvDl.setAttribute('download', 'Harsh_Chaurasiya_Resume.pdf');

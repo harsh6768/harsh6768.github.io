@@ -597,3 +597,5 @@ main { position: relative; }
   .cv-bar { display: none; } .cv-page { overflow: visible; padding: 0; }
   .cv::backdrop { display: none; }
 }
+.cv-job li b { color: var(--ink); font-weight: 600; }
+.cv-role { color: var(--ink-2) !important; font-weight: 600; }

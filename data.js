@@ -128,14 +128,54 @@ export const padharoji = {
   functions: ['Roka', 'Mehendi', 'Haldi', 'Sangeet', 'Baraat', 'Pheras', 'Vidaai', 'Reception'],
 };
 
-// The résumé, shown on the page for people who don't want to download the PDF.
+// The résumé, shown on the page exactly as it is in resume/Harsh_Chaurasiya_Resume.pdf.
+// Keep this in step with the PDF.
 export const resume = {
-  title: 'Software Engineer · Backend Engineer · Java · Distributed Systems',
+  name: 'Harsh Chaurasiya',
+  title: 'Software Engineer | Backend Engineer | Java | Distributed Systems',
+  contact: [
+    ['Bengaluru, India'],
+    ['harshchaurasiya6768@gmail.com', 'mailto:harshchaurasiya6768@gmail.com'],
+    ['8305860608', 'tel:+918305860608'],
+  ],
+  links: [
+    ['LinkedIn', 'linkedin.com/in/harsh6768', 'https://www.linkedin.com/in/harsh6768/'],
+    ['GitHub', 'github.com/harsh6768', 'https://github.com/harsh6768'],
+  ],
   summary:
-    'Backend Software Engineer with 5+ years of experience designing and building scalable, high-performance distributed systems for consumer-facing applications. Experienced in Java, Dropwizard, Apache Kafka, MariaDB, Aerospike and Apache Druid. Proven expertise in backend architecture, event-driven systems, JVM performance optimization and real-time analytics.',
-  // Which entries of `experience` to show, by company name.
-  companies: ['PhonePe', 'EWar Games', 'True Tech Professionals'],
-  team: { PhonePe: 'Ads Platform & Engagement Service' },
+    'Backend Software Engineer with 5+ years of experience designing and building scalable, high-performance distributed systems for consumer-facing applications. Experienced in Java, Dropwizard, Apache Kafka, MariaDB, Aerospike, and Apache Druid. Proven expertise in backend architecture, event-driven systems, JVM performance optimization, and real-time analytics.',
+  experience: [
+    {
+      company: 'PhonePe', role: 'Software Engineer', period: 'Apr 2022 – Present', place: 'Bengaluru',
+      team: 'Ads Platform & Engagement Service',
+      points: [
+        'Designed and built a high-throughput Ads & Engagement Service capable of processing **60K+ RPS**, enabling real-time tracking of ad impressions, clicks, and user engagement.',
+        'Implemented ML-driven goal-seeking strategies that improved campaign CTR by approximately **15%** while reducing over-delivery penalties by **20–25%**.',
+        'Collaborated with SRE teams to implement cross-data-center replication using Apache Kafka MirrorMaker, Aerospike XDR, and Apache Druid for highly available reporting and analytics.',
+        'Partnered with Product, Data Engineering, and SRE teams to deliver reliable, low-latency backend services powering PhonePe Ads.',
+        'Optimized JVM memory utilization by tuning Hystrix and Jetty thread pools, eliminating container OOM issues and improving production service stability.',
+      ],
+    },
+    {
+      company: 'EWar Games', role: 'Software Engineer', period: 'Mar 2021 – Apr 2022', place: 'Bengaluru',
+      points: [
+        'Designed and implemented backend architecture for the KYC module.',
+        'Developed the Daily Leaderboard feature for real-time ranking and reward distribution.',
+        'Designed and implemented the Affiliate Program for referral-based user acquisition.',
+        'Built a WebSocket-based game server for the 7 Up 7 Down multiplayer game, enabling real-time communication.',
+        'Collaborated with cross-functional teams to deliver scalable backend features and production enhancements.',
+      ],
+    },
+    {
+      company: 'True Tech Professionals', role: 'Software Engineer', period: 'Jun 2020 – Mar 2021', place: 'Panchkula',
+      points: [
+        'Developed REST APIs and backend services for Island Point using Node.js and Express.js.',
+        'Built frontend components using React.js for business workflows.',
+        'Contributed to Reka by integrating ML-based word recommendations to improve communication accessibility.',
+        'Worked closely with stakeholders to deliver production-ready features.',
+      ],
+    },
+  ],
   skills: [
     ['Languages', 'Java, SQL, JavaScript'],
     ['Backend', 'Dropwizard, REST APIs, Microservices, JDBI, Hibernate'],
