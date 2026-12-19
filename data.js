@@ -6,7 +6,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/harsh6768/',
   // Shown as a copyable address on the founder design. Leave empty to hide it.
   email: '',
-  role: 'Founder of DevTools, software engineer at PhonePe',
+  role: 'Founder of DevTools and Padharoji, software engineer at PhonePe',
   headline: 'I build the payment backends that move money at PhonePe, and DevTools, a toolkit for the small jobs developers do fifty times a day.',
   about:
     'Backend developer and DevOps engineer based in Bangalore, currently at PhonePe. I build REST and event-driven APIs, payment and ride-booking flows, and the infrastructure that ships them: AWS, Docker, CI/CD and Kubernetes.',
@@ -99,3 +99,21 @@ export const venture = {
 
 // The handful of tools you would be hired for. The full list is in `skills`.
 export const coreStack = ['Java', 'Dropwizard', 'Node.js', 'Kafka', 'AWS', 'Kubernetes'];
+
+// Second product: Padharoji, for Indian weddings.
+export const padharoji = {
+  name: 'Padharoji',
+  url: 'https://padharoji.co.in',
+  domain: 'padharoji.co.in',
+  instagram: 'https://www.instagram.com/padharoji.co.in/',
+  tagline: 'Guests, RSVPs and hotel rooms, all in one place.',
+  summary:
+    'Made for Indian weddings, mehendi to vidaai. Every family gets one invite link on WhatsApp and replies in a minute: who is coming, to which function, and who needs a room. The couple sees the full picture and gives out hotel rooms in a few taps.',
+  status: 'Live',
+  features: [
+    'One link per family: no app, no login, works on slow connections',
+    'Rooms night by night, with clashes and over-bookings flagged early',
+    'Headcount per function and clean rooming lists for each hotel',
+  ],
+  functions: ['Roka', 'Mehendi', 'Haldi', 'Sangeet', 'Baraat', 'Pheras', 'Vidaai', 'Reception'],
+};

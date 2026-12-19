@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Harsh Chaurasiya: founder of DevTools and software engineer at PhonePe, Bangalore." />
-    <title>Harsh Chaurasiya: Founder of DevTools, engineer at PhonePe</title>
+    <meta name="description" content="Harsh Chaurasiya: founder of DevTools and Padharoji, software engineer at PhonePe, Bangalore." />
+    <title>Harsh Chaurasiya: Founder of DevTools and Padharoji</title>
     <script>
-      try { const t = localStorage.getItem('hc-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'dark'; }
+      try { const t = localStorage.getItem('hc-theme'); const h = new Date().getHours(); document.documentElement.dataset.theme = t || (h >= 6 && h < 18 ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'dark'; }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
     <header class="nav">
       <a href="#top" class="mark" aria-label="Back to top">H<em>c</em></a>
       <nav aria-label="Sections">
-        <a href="#venture">DevTools</a>
+        <a href="#venture">Ventures</a>
         <a href="#work">Work</a>
         <a href="#builds">Builds</a>
         <a href="#contact">Contact</a>
@@ -38,7 +38,7 @@
     </header>
 
     <nav class="sheet" id="sheet" aria-label="Menu">
-      <a href="#venture">DevTools <small>01</small></a>
+      <a href="#venture">Ventures <small>01</small></a>
       <a href="#work">Work <small>02</small></a>
       <a href="#builds">Builds <small>03</small></a>
       <a href="#contact">Contact <small>05</small></a>
@@ -69,7 +69,7 @@
       <section id="venture" class="section wrap">
         <header class="sec-head reveal">
           <span class="num mono">01</span>
-          <h2>The <em>venture</em></h2>
+          <h2>The <em>ventures</em></h2>
           <p class="sec-note mono" id="v-status"></p>
         </header>
 
@@ -103,6 +103,23 @@
         </div>
 
         <ul class="cats reveal" id="v-cats"></ul>
+
+        <article class="v2 reveal" id="v2">
+          <div class="v2-copy">
+            <p class="v2-kicker">Also building</p>
+            <h3 id="p-name"></h3>
+            <p class="v2-tagline" id="p-tagline"></p>
+            <p class="v2-summary" id="p-summary"></p>
+            <div class="actions">
+              <a class="btn v2-btn" id="p-open">Open <span id="p-domain"></span> <span class="arrow">↗</span></a>
+              <a class="btn" id="p-insta">Instagram</a>
+            </div>
+          </div>
+          <div class="v2-side">
+            <ul class="v2-features" id="p-features"></ul>
+            <ul class="v2-fns" id="p-fns" aria-label="Wedding functions it covers"></ul>
+          </div>
+        </article>
       </section>
 
       <!-- WORK -->

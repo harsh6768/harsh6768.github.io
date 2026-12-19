@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack } from '../../data.js';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji } from '../../data.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -18,7 +18,7 @@ $('styles-link').href = location.pathname.includes('/styles/') ? '../' : './styl
 const current = experience[0];
 const firstYear = Math.min(...experience.filter((e) => !/freelance/i.test(e.role)).map((e) => +e.period.match(/\d{4}/)[0]));
 $('facts').innerHTML = [
-  ['Founder', venture.name],
+  ['Founder', `${venture.name}, ${padharoji.name}`],
   ['Day job', `${current.role}, ${current.company}`],
   ['Based in', profile.location],
   ['Shipping since', firstYear],
@@ -108,6 +108,17 @@ $('copy').addEventListener('click', async () => {
 });
 pick(tools[0]);
 
+
+/* ---------- Padharoji ---------- */
+$('p-name').textContent = padharoji.name;
+$('p-tagline').textContent = padharoji.tagline;
+$('p-summary').textContent = padharoji.summary;
+$('p-domain').textContent = padharoji.domain;
+$('p-features').innerHTML = padharoji.features.map((f) => `<li>${esc(f)}</li>`).join('');
+$('p-fns').innerHTML = padharoji.functions.map((f) => `<li>${esc(f)}</li>`).join('');
+ext($('p-open'), padharoji.url);
+ext($('p-insta'), padharoji.instagram);
+
 /* ---------- Work ---------- */
 const years = (p) => {
   const [a, b] = p.match(/\d{4}|Present/g) || [];
@@ -173,7 +184,8 @@ if (profile.email) actions.insertAdjacentHTML('beforeend', `<a class="btn solid"
 actions.insertAdjacentHTML('beforeend', `
   <a class="btn${profile.email ? '' : ' solid'}" href="${esc(profile.linkedin)}" target="_blank" rel="noopener">Message on LinkedIn <span class="arrow">→</span></a>
   <a class="btn" href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub</a>
-  <a class="btn" href="${esc(venture.url)}" target="_blank" rel="noopener">${esc(venture.domain)}</a>`);
+  <a class="btn" href="${esc(venture.url)}" target="_blank" rel="noopener">${esc(venture.domain)}</a>
+  <a class="btn" href="${esc(padharoji.url)}" target="_blank" rel="noopener">${esc(padharoji.domain)}</a>`);
 
 /* ---------- Nav + reveal ---------- */
 const nav = document.querySelector('.nav');
