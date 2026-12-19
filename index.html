@@ -3,118 +3,247 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Harsh Chaurasiya: founder of DevTools</title>
-    <meta name="description" content="Harsh Chaurasiya builds payment backends at PhonePe and DevTools (yourtoolkit.in), a free, local-first toolkit of 70 browser utilities for developers." />
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Harsh Chaurasiya, founder of DevTools" />
-    <meta property="og:description" content="Payment backends at PhonePe. DevTools: every small dev tool, one tab away." />
-    <meta property="og:url" content="https://harsh6768.github.io/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#0f2c69" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317408f'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23e9f1ff' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23ffd166' text-anchor='middle'%3EHC%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="Harsh Chaurasiya: founder of DevTools and Padharoji, software engineer at PhonePe, Bangalore." />
+    <title>Harsh Chaurasiya: Founder of DevTools and Padharoji</title>
+    <script>
+      try { const t = localStorage.getItem('hc-theme'); const h = new Date().getHours(); document.documentElement.dataset.theme = t || (h >= 6 && h < 18 ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Caveat:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="importmap">
-      { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="orb-label" id="orb-label" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <header class="top">
-      <a href="#top" class="logo">HC / REV-B</a>
+    <header class="nav">
+      <a href="#top" class="mark" aria-label="Back to top">H<em>c</em></a>
       <nav aria-label="Sections">
-        <a href="#product">DevTools</a>
+        <a href="#venture">Ventures</a>
+        <a href="#work">Work</a>
         <a href="#builds">Builds</a>
-        <a href="#record">Track record</a>
         <a href="#contact">Contact</a>
-        <button class="kbd-hint" type="button" id="open-palette" aria-label="Search this page"><kbd id="mod-key">⌘</kbd><kbd>K</kbd></button>
       </nav>
+      <div class="right">
+        <p class="clock mono"><span class="dot"></span><span id="loc"></span> · <span id="clock">--:--</span></p>
+        <button class="icon-btn theme" id="theme" type="button" aria-label="Switch light or dark theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="m1" d="M4 9h16"/><path class="m2" d="M4 15h16"/></svg>
+        </button>
+      </div>
     </header>
 
-    <main id="main">
-      <section id="top" class="sheet hero">
-        <p class="meta">DWG NO. HC-002 · FOUNDER, DEVTOOLS</p>
-        <h1>Harsh<br />Chaurasiya</h1>
-        <p class="line" id="role"></p>
-        <p class="lede" id="headline"></p>
-        <div class="actions">
-          <a class="btn solid" id="hero-open" href="#">Open DevTools</a>
-          <a class="btn" href="#product">How it works</a>
+    <nav class="sheet" id="sheet" aria-label="Menu">
+      <a href="#venture">Ventures <small>1</small></a>
+      <a href="#work">Work <small>2</small></a>
+      <a href="#builds">Builds <small>3</small></a>
+      <a href="#contact">Contact <small>5</small></a>
+      <a href="#resume" data-cv>Résumé <small>view</small></a>
+      <a id="resume-menu" download>Download résumé <small>PDF</small></a>
+    </nav>
+
+    <main id="top">
+      <svg class="ink" id="ink" aria-hidden="true"><path id="ink-path"/></svg>
+      <svg class="nib" id="nib" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 6 10l6-8 6 8z" fill="var(--accent)"/><circle cx="12" cy="11" r="1.6" fill="var(--bg)"/></svg>
+      <!-- HERO -->
+      <section class="hero wrap">
+        <p class="hand hi">hi, I’m</p>
+        <div class="sig" aria-label="Harsh">
+          <svg viewBox="0 0 900 260" aria-hidden="true">
+            <text x="450" y="185" text-anchor="middle" id="sig-text">Harsh</text>
+          </svg>
+          <svg class="pen" id="pen" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(35 32 32)"><rect x="27" y="2" width="10" height="38" rx="4" fill="var(--pen)"/><rect x="27" y="30" width="10" height="4" fill="#c9a24a"/><path d="M27 40h10l-5 18z" fill="#c9a24a"/><path d="M32 46v12" stroke="var(--bg)" stroke-width="1"/></g></svg>
         </div>
-        <p class="hint">Each module in the rack is a DevTools category. Hover one.</p>
+        <p class="eyebrow mono reveal"><span id="name"></span> &nbsp;/&nbsp; <span id="role"></span></p>
+        <h1 class="reveal">
+          I build the quiet <em class="hl">infrastructure</em><br class="br-lg" />
+          behind millions of taps, and the<br class="br-lg" />
+          <span class="rot" id="rot"><span class="on"><em>tools</em></span><span><em>shortcuts</em></span><span><em>cheatsheets</em></span><span><em>utilities</em></span></span> developers reach for.
+        </h1>
+        <div class="hero-foot reveal">
+          <p class="lede" id="headline"></p>
+          <a class="now" id="now" href="#venture">
+            <span class="now-tag mono"><span class="live"></span>Now shipping</span>
+            <span class="now-title"><span id="now-name"></span> <span class="arrow">→</span></span>
+            <span class="now-sub mono" id="now-sub"></span>
+          </a>
+          <button class="btn resume-view" type="button" data-cv>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            View résumé
+          </button>
+          <a class="btn resume-btn" id="resume-hero" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download résumé
+          </a>
+        </div>
+        <dl class="facts reveal" id="facts"></dl>
       </section>
 
-      <section id="product" class="sheet right">
-        <div class="block wide product">
-          <p class="meta" id="product-meta"></p>
-          <div class="product-grid">
-            <div>
-              <h2 id="v-name"></h2>
-              <p class="tagline" id="v-tagline"></p>
-              <p class="body" id="v-summary"></p>
-              <ul class="features" id="v-features"></ul>
-              <div class="actions">
-                <a class="btn solid" id="v-open" href="#">Open DevTools</a>
-                <a class="btn" id="v-repo" href="#">Read the source</a>
-              </div>
-            </div>
-            <div>
-              <table class="spec" aria-label="DevTools at a glance">
-                <tbody id="spec"></tbody>
-              </table>
-              <div class="palette" role="search">
-                <div class="palette-input">
-                  <span aria-hidden="true">&gt;</span>
-                  <label class="sr-only" for="q">Search this page, my projects and DevTools</label>
-                  <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Try it: type kafka, stripe or json"
-                    role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" />
-                </div>
-                <ul id="results" role="listbox" aria-label="Results"></ul>
-                <p class="palette-foot" aria-hidden="true"><span>↑↓ move</span><span>↵ open</span><span>Same shortcut as DevTools</span></p>
-              </div>
+      <!-- VENTURE -->
+      <section id="venture" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">1</span>
+          <h2>The <em>ventures</em></h2>
+          <p class="sec-note mono" id="v-status"></p>
+        </header>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="venture reveal">
+          <div class="v-copy">
+            <h3 id="v-name"></h3>
+            <p class="v-tagline" id="v-tagline"></p>
+            <p class="v-summary" id="v-summary"></p>
+            <ul class="v-features" id="v-features"></ul>
+            <div class="actions">
+              <a class="btn solid" id="v-open">Open <span id="v-domain"></span> <span class="arrow">↗</span></a>
+              <a class="btn" id="v-repo">Read the source</a>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section id="builds" class="sheet">
-        <div class="block wide">
-          <p class="meta">SHEET 02 · OTHER BUILDS</p>
-          <div class="cards" id="cards"></div>
+          <figure class="demo" aria-label="A working sample: JSON formatter">
+            <div class="demo-bar mono">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="tabs" role="tablist" aria-label="Pick a tool" id="tabs"></span>
+              <button class="copy" id="copy" type="button">Copy</button>
+            </div>
+            <div class="demo-body">
+              <label class="sr" for="demo-in" id="demo-label">Input</label>
+              <textarea id="demo-in" class="mono" spellcheck="false" rows="3"></textarea>
+              <pre id="demo-out" class="mono" aria-live="polite"></pre>
+            </div>
+            <figcaption class="mono">Three of 70 tools. Edit the top box: it runs here, in your browser.</figcaption>
+          </figure>
         </div>
-      </section>
 
-      <section id="record" class="sheet right">
-        <div class="block wide">
-          <p class="meta">SHEET 03 · TRACK RECORD</p>
-          <table class="revs">
-            <thead><tr><th scope="col">Rev</th><th scope="col">Years</th><th scope="col">Where</th><th scope="col">What I shipped</th></tr></thead>
-            <tbody id="revs"></tbody>
-          </table>
-          <div class="stack">
-            <p class="meta">SPEC · STACK</p>
-            <div class="chips" id="chips"></div>
-            <p class="also" id="also"></p>
+        <ul class="cats reveal" id="v-cats"></ul>
+
+        <article class="v2 reveal" id="v2">
+          <div class="v2-copy">
+            <p class="v2-kicker">Also building</p>
+            <h3 id="p-name"></h3>
+            <p class="v2-tagline" id="p-tagline"></p>
+            <p class="v2-summary" id="p-summary"></p>
+            <div class="actions">
+              <a class="btn v2-btn" id="p-open">Open <span id="p-domain"></span> <span class="arrow">↗</span></a>
+              <a class="btn" id="p-insta">Instagram</a>
+            </div>
           </div>
-          <p class="note" id="edu"></p>
-        </div>
+          <div class="v2-side">
+            <ul class="v2-features" id="p-features"></ul>
+            <ul class="v2-fns" id="p-fns" aria-label="Wedding functions it covers"></ul>
+          </div>
+        </article>
       </section>
 
-      <section id="contact" class="sheet center">
-        <div class="block">
-          <p class="meta">SHEET 04 · CONTACT</p>
-          <h2>Issued for<br />construction.</h2>
-          <p class="body">Building something in payments, developer tooling or infrastructure? I'd like to hear about it.</p>
-          <div class="actions center" id="contact-actions"></div>
+      <!-- WORK -->
+      <section id="work" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">2</span>
+          <h2>Selected <em>work</em></h2>
+          <p class="sec-note mono">Click a row for detail</p>
+        </header>
+        <ol class="work" id="work-list"></ol>
+      </section>
+
+      <!-- BUILDS -->
+      <section id="builds" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">3</span>
+          <h2>Other <em>builds</em></h2>
+          <p class="sec-note mono">Open source on GitHub</p>
+        </header>
+        <div class="builds" id="builds-grid"></div>
+      </section>
+
+      <!-- STACK -->
+      <section class="stack" aria-label="Stack">
+        <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+        <p class="wrap stack-core reveal"><span class="mono">Core stack</span> <span id="core"></span></p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">4</span>
+          <h2><em>Education</em></h2>
+        </header>
+        <ol class="edu" id="edu"></ol>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact wrap">
+        <svg class="scribble" viewBox="0 0 300 20" aria-hidden="true"><path d="M3 14 C 60 4, 120 18, 180 9 S 270 6, 297 12"/></svg>
+        <p class="eyebrow mono reveal">05 &nbsp;/&nbsp; Contact</p>
+        <h2 class="reveal">Let’s build something <em>useful.</em></h2>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="c-label mono">Email</p>
+            <div class="email-row">
+              <a class="email" id="c-email"></a>
+              <button class="copy" id="c-copy" type="button">Copy</button>
+            </div>
+            <div class="actions cv-pair">
+              <a class="btn solid resume-btn" id="resume-contact" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              Download résumé <span class="r-meta">PDF</span>
+            </a>
+            <button class="btn resume-view" type="button" data-cv>View résumé</button>
+            </div>
+            <p class="c-label mono">Elsewhere</p>
+            <div class="actions" id="contact-actions"></div>
+            <p class="c-note" id="c-loc"></p>
+          </div>
+          <form class="c-form reveal" id="c-form" novalidate>
+            <p class="c-label mono">Write to me</p>
+            <label>Your name<input id="f-name" name="name" autocomplete="name" required /></label>
+            <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
+            <label>What’s it about?
+              <select id="f-topic" name="topic">
+                <option>A job or project</option>
+                <option>DevTools</option>
+                <option>Padharoji</option>
+                <option>Just saying hi</option>
+              </select>
+            </label>
+            <label>Message<textarea id="f-msg" name="message" rows="4" required></textarea></label>
+            <button class="btn solid" type="submit">Send message <span class="arrow">→</span></button>
+            <p class="c-hint" id="f-hint" aria-live="polite">Opens your email app with the message ready to send.</p>
+          </form>
         </div>
-        <p class="foot">© <span id="year"></span> Harsh Chaurasiya, <span id="loc"></span> · <a href="./styles/" id="styles-link">Other designs</a></p>
       </section>
     </main>
+
+    <footer class="foot wrap mono">
+      <span>© <span id="year"></span> Harsh Chaurasiya</span>
+      <a id="styles-link">Other styles</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <dialog class="cv" id="cv" aria-labelledby="cv-name">
+      <div class="cv-bar">
+        <span class="mono">Résumé</span>
+        <div class="cv-actions">
+          <a class="btn solid" id="cv-dl" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download PDF
+          </a>
+          <button class="btn" id="cv-print" type="button">Print</button>
+          <button class="icon-btn" id="cv-close" type="button" aria-label="Close résumé">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <article class="cv-page" id="cv-page"></article>
+    </dialog>
+
+    <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
 
     <script type="module" src="main.js"></script>
   </body>

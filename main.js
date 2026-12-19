@@ -1,358 +1,374 @@
-import * as THREE from 'three';
-import { profile, experience, education, projects, skills, venture, coreStack } from './data.js';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js';
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(pointer: fine)').matches;
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ext = (a, url) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
-const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Content ---------- */
+/* ---------- Hero ---------- */
+$('name').textContent = profile.name;
 $('role').textContent = profile.role;
 $('headline').textContent = profile.headline;
+$('loc').textContent = profile.location.split(',')[0];
+$('now-name').textContent = venture.name;
+$('now-sub').textContent = `${venture.status} · ${venture.domain}`;
 $('year').textContent = new Date().getFullYear();
-$('loc').textContent = profile.location;
-$('mod-key').textContent = isMac ? '⌘' : 'Ctrl';
 $('styles-link').href = location.pathname.includes('/styles/') ? '../' : './styles/';
-ext($('hero-open'), venture.url);
 
-// Product sheet
-$('product-meta').textContent = `SHEET 01 · PRODUCT · ${venture.status.toUpperCase()} AT ${venture.domain.toUpperCase()}`;
+const current = experience[0];
+const firstYear = Math.min(...experience.filter((e) => !/freelance/i.test(e.role)).map((e) => +e.period.match(/\d{4}/)[0]));
+$('facts').innerHTML = [
+  ['Founder', `${venture.name}, ${padharoji.name}`],
+  ['Day job', `${current.role}, ${current.company}`],
+  ['Based in', profile.location],
+  ['Shipping since', firstYear],
+].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+
+const clock = () => {
+  $('clock').textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date()) + ' IST';
+};
+clock(); setInterval(clock, 30_000);
+
+/* ---------- Venture ---------- */
+$('v-status').textContent = `${venture.status} · ${venture.domain}`;
 $('v-name').textContent = venture.name;
 $('v-tagline').textContent = venture.tagline;
 $('v-summary').textContent = venture.summary;
+$('v-domain').textContent = venture.domain;
 $('v-features').innerHTML = venture.features.map((f) => `<li>${esc(f)}</li>`).join('');
+$('v-cats').innerHTML = venture.categories.map((c) => `<li>${esc(c)}</li>`).join('');
 ext($('v-open'), venture.url);
 ext($('v-repo'), venture.repo);
-const spec = [
-  ['Tools', `70, in ${venture.categories.length} categories`],
-  ['Runs', 'In your browser. Payloads never reach a server.'],
-  ['Account', 'None needed'],
-  ['Shortcut', '⌘K / Ctrl+K to find anything'],
-  ['Price', 'Free'],
+
+// Stats that count up when they scroll in.
+const stats = [
+  [70, 'browser tools', 'var(--accent)'],
+  [venture.categories.length, 'categories', 'var(--rose)'],
+  [0, 'servers your data touches', 'var(--teal)'],
+  [0, 'sign-ups needed', 'var(--live)'],
 ];
-$('spec').innerHTML = spec.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+$('stats').innerHTML = stats.map(([n, l, c], i) => `<div class="stat reveal d${i}" style="--c:${c}"><b data-n="${n}">${reduceMotion ? n : 0}</b><span>${esc(l)}</span></div>`).join('');
+const countIO = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (!en.isIntersecting) return;
+  countIO.unobserve(en.target);
+  const el = en.target, to = +el.dataset.n, t0 = performance.now();
+  if (!to) { el.textContent = '0'; return; }
+  const tick = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}), { threshold: 0.6 });
+if (!reduceMotion) document.querySelectorAll('.stat b').forEach((b) => countIO.observe(b));
 
-// Other builds
-const others = projects.filter((p) => p.url !== venture.repo);
-$('cards').innerHTML = others.map((p) => `
-  <article class="card">
-    <a class="overlay" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on GitHub"></a>
-    <h3>${esc(p.name.toUpperCase())}</h3>
-    <p>${esc(p.desc)}</p>
-    <div class="card-meta"><span>${esc(p.lang)}</span><span>${p.stars ? `★ ${p.stars}` : ''}</span></div>
-  </article>`).join('');
+// Three real, tiny tools, in the spirit of the product.
+const demoIn = $('demo-in');
+const demoOut = $('demo-out');
+const highlight = (json) => esc(json).replace(
+  /(&quot;(?:\\.|(?!&quot;).)*&quot;)(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
+  (m, str, colon, lit) => {
+    if (str) return colon ? `<span class="k">${str}</span>${colon}` : `<span class="s">${str}</span>`;
+    if (lit) return `<span class="b">${lit}</span>`;
+    return `<span class="n">${m}</span>`;
+  },
+);
+const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+const tools = [
+  { id: 'json', label: 'JSON', input: 'Minified JSON', sample: JSON.stringify({ tool: 'json-formatter', runs: 'in-browser', server: null, tools: 70, tags: ['no-signup', 'private'] }),
+    run: (v) => { const out = JSON.stringify(JSON.parse(v), null, 2); return { html: highlight(out), text: out }; } },
+  { id: 'b64', label: 'Base64', input: 'Text to encode', sample: 'Every small dev tool, one tab away.',
+    run: (v) => { const out = b64(v); return { html: `<span class="s">${esc(out)}</span>`, text: out }; } },
+  { id: 'url', label: 'URL', input: 'Text to URL-encode', sample: 'https://yourtoolkit.in/search?q=json to csv&lang=en',
+    run: (v) => { const out = encodeURIComponent(v); return { html: esc(out).replace(/%[0-9A-F]{2}/g, (m) => `<span class="n">${m}</span>`), text: out }; } },
+];
+let tool = tools[0], lastText = '';
+const drafts = Object.fromEntries(tools.map((t) => [t.id, t.sample]));
+const run = () => {
+  drafts[tool.id] = demoIn.value;
+  try { const r = tool.run(demoIn.value); demoOut.innerHTML = r.html; lastText = r.text; }
+  catch (e) { demoOut.innerHTML = `<span class="e">${esc(e.message)}</span>`; lastText = ''; }
+};
+$('tabs').innerHTML = tools.map((t, i) => `<button role="tab" type="button" id="tab-${t.id}" aria-selected="${i === 0}">${t.label}</button>`).join('');
+const pick = (t) => {
+  tool = t;
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', b.id === `tab-${t.id}`));
+  $('demo-label').textContent = t.input;
+  demoIn.value = drafts[t.id];
+  run();
+};
+tools.forEach((t) => $(`tab-${t.id}`).addEventListener('click', () => pick(t)));
+$('tabs').addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const i = (tools.indexOf(tool) + (e.key === 'ArrowRight' ? 1 : tools.length - 1)) % tools.length;
+  pick(tools[i]); $(`tab-${tools[i].id}`).focus();
+});
+demoIn.addEventListener('input', run);
+$('copy').addEventListener('click', async () => {
+  const btn = $('copy');
+  try { await navigator.clipboard.writeText(lastText); btn.textContent = 'Copied'; btn.classList.add('done'); }
+  catch { btn.textContent = 'Select & copy'; }
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+});
+pick(tools[0]);
 
-// Track record: one line per job, newest revision first
-const years = (s) => s.split(' – ').map((x) => (/present/i.test(x) ? 'now' : (x.match(/\d{4}/) || [x])[0]))
-  .filter((v, i, a) => a.indexOf(v) === i).join('–');
-const jobs = experience.filter((e) => e.oneLine);
-$('revs').innerHTML = jobs.map((e, i) => {
-  const [when, place] = e.period.split(' · ');
-  const rev = String.fromCharCode(65 + jobs.length - 1 - i);
-  return `<tr>
-    <td class="rev">${rev}</td>
-    <td class="yrs">${esc(years(when))}</td>
-    <td class="where">${esc(e.company)}<span>${esc(e.role)}${place ? `, ${esc(place)}` : ''}</span></td>
-    <td>${esc(e.oneLine)}</td>
-  </tr>`;
+
+/* ---------- Padharoji ---------- */
+$('p-name').textContent = padharoji.name;
+$('p-tagline').textContent = padharoji.tagline;
+$('p-summary').textContent = padharoji.summary;
+$('p-domain').textContent = padharoji.domain;
+$('p-features').innerHTML = padharoji.features.map((f) => `<li>${esc(f)}</li>`).join('');
+$('p-fns').innerHTML = padharoji.functions.map((f) => `<li>${esc(f)}</li>`).join('');
+ext($('p-open'), padharoji.url);
+ext($('p-insta'), padharoji.instagram);
+
+/* ---------- Work ---------- */
+const years = (p) => {
+  const [a, b] = p.match(/\d{4}|Present/g) || [];
+  return b ? `${a}–${b === 'Present' ? 'Now' : b.slice(2)}` : a;
+};
+$('work-list').innerHTML = experience.map((e, i) => {
+  const place = e.period.split('·')[1]?.trim();
+  const detail = e.points.length || e.skills;
+  const tags = e.skills ? e.skills.replace(/ and \+\d+ skills?/, '').split(/,\s*/).join(' · ') : '';
+  return `<li class="job reveal">
+    <button aria-expanded="false" ${detail ? '' : 'disabled'} aria-controls="job-${i}">
+      <span class="yr mono">${esc(years(e.period))}</span>
+      <span class="co">${esc(e.company)}<small>${esc(e.role)}${place ? ` · ${esc(place)}` : ''}</small></span>
+      <span class="one">${esc(e.oneLine || '')}</span>
+      <span class="plus" aria-hidden="true">${detail ? '+' : ''}</span>
+    </button>
+    <div class="more" id="job-${i}"><div>
+      ${e.points.length ? `<ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      ${tags ? `<p class="tags mono">${esc(tags)}</p>` : ''}
+    </div></div>
+  </li>`;
 }).join('');
-$('chips').innerHTML = coreStack.map((s) => `<span class="chip">${esc(s.toUpperCase())}</span>`).join('');
-const coreSet = new Set(coreStack.map((s) => s.toLowerCase()));
-$('also').textContent = 'Also shipped with ' + skills.filter((s) => !coreSet.has(s.toLowerCase())).join(', ') + '.';
-const degree = education[0];
-$('edu').textContent = `Education: ${degree.degree}, ${degree.school}, ${degree.period.replace(' – ', '–')}.`;
+document.querySelectorAll('.job button:not([disabled])').forEach((b) => b.addEventListener('click', () => {
+  const li = b.parentElement;
+  const open = li.classList.toggle('open');
+  b.setAttribute('aria-expanded', open);
+}));
 
-// Contact
-const actions = $('contact-actions');
-if (profile.email) {
-  actions.insertAdjacentHTML('beforeend', `<a class="btn solid" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`);
-}
-actions.insertAdjacentHTML('beforeend', `
-  <a class="btn${profile.email ? '' : ' solid'}" href="${esc(profile.linkedin)}" target="_blank" rel="noopener">Message on LinkedIn</a>
-  <a class="btn" href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub</a>`);
-
-/* ---------- Command palette ---------- */
-const commands = [
-  { group: venture.name, title: `Open ${venture.name}`, hint: venture.domain, href: venture.url, keys: venture.tagline + ' json encoding http seo pdf image ' + venture.categories.join(' ') },
-  { group: venture.name, title: `Read the ${venture.name} source`, hint: 'GitHub', href: venture.repo },
-  { group: 'On this page', title: 'Product', hint: venture.name, href: '#product', keys: 'founder startup' },
-  { group: 'On this page', title: 'Other builds', hint: `${others.length} projects`, href: '#builds', keys: 'projects' },
-  { group: 'On this page', title: 'Track record', hint: jobs.map((e) => e.company).slice(0, 2).join(', '), href: '#record',
-    keys: 'experience career work stack skills ' + skills.join(' ') + ' ' + jobs.map((e) => `${e.company} ${e.oneLine}`).join(' ') },
-  { group: 'On this page', title: 'Contact', hint: 'Get in touch', href: '#contact', keys: 'email hire' },
-  ...others.map((p) => ({ group: 'Projects', title: p.name, hint: p.lang, href: p.url, keys: p.desc, searchOnly: true })),
-  { group: 'Elsewhere', title: 'GitHub', hint: 'harsh6768', href: profile.github },
-  { group: 'Elsewhere', title: 'LinkedIn', hint: 'harsh6768', href: profile.linkedin },
-];
-
-const input = $('q');
-const list = $('results');
-let shown = [];
-let active = 0;
-const matches = (c, q) => (!q ? !c.searchOnly : q.split(/\s+/).every((t) => `${c.title} ${c.hint} ${c.keys || ''} ${c.group}`.toLowerCase().includes(t)));
-
-function renderPalette() {
-  const q = input.value.trim().toLowerCase();
-  shown = commands.filter((c) => matches(c, q));
-  active = Math.min(active, Math.max(shown.length - 1, 0));
-  if (!shown.length) {
-    list.innerHTML = `<li class="empty">No match for “${esc(input.value)}”. Try kafka, stripe or json.</li>`;
-    input.removeAttribute('aria-activedescendant');
-    return;
-  }
-  let html = '', last = '';
-  shown.forEach((c, i) => {
-    if (c.group !== last) { html += `<li class="group" role="presentation">${esc(c.group)}</li>`; last = c.group; }
-    html += `<li role="option" id="opt-${i}" data-i="${i}" aria-selected="${i === active}"><span>${esc(c.title)}</span><span class="hint-r">${esc(c.hint || '')}</span></li>`;
+/* ---------- Builds ---------- */
+$('builds-grid').innerHTML = projects.filter((p) => p.name !== venture.name).map((p) => `
+  <a class="build reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <span class="meta mono"><span>${esc(p.lang)}</span><span>${p.stars ? `★ ${p.stars}` : ''}</span></span>
+    <span class="go" aria-hidden="true">→</span>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.desc)}</p>
+  </a>`).join('');
+const finePointer = matchMedia('(pointer: fine)').matches;
+document.querySelectorAll('.build').forEach((card) => {
+  card.addEventListener('pointermove', (ev) => {
+    const r = card.getBoundingClientRect();
+    const x = ev.clientX - r.left, y = ev.clientY - r.top;
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+    if (finePointer && !reduceMotion) card.style.transform = `perspective(900px) rotateX(${(0.5 - y / r.height) * 5}deg) rotateY(${(x / r.width - 0.5) * 6}deg)`;
   });
-  list.innerHTML = html;
-  input.setAttribute('aria-activedescendant', `opt-${active}`);
-}
-function setActive(i) {
-  if (!shown.length) return;
-  active = (i + shown.length) % shown.length;
-  list.querySelectorAll('[role="option"]').forEach((el) => el.setAttribute('aria-selected', String(+el.dataset.i === active)));
-  input.setAttribute('aria-activedescendant', `opt-${active}`);
-  list.querySelector(`#opt-${active}`)?.scrollIntoView({ block: 'nearest' });
-}
-function runCommand(c) {
-  if (!c) return;
-  if (c.href.startsWith('#')) { document.querySelector(c.href)?.scrollIntoView(); history.replaceState(null, '', c.href); }
-  else window.open(c.href, '_blank', 'noopener');
-}
-input.addEventListener('input', () => { active = 0; renderPalette(); });
-input.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-  else if (e.key === 'Enter') { e.preventDefault(); runCommand(shown[active]); }
-  else if (e.key === 'Escape') { if (input.value) { input.value = ''; renderPalette(); } else input.blur(); }
-});
-list.addEventListener('mousemove', (e) => { const o = e.target.closest('[role="option"]'); if (o && +o.dataset.i !== active) setActive(+o.dataset.i); });
-list.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o) runCommand(shown[+o.dataset.i]); });
-function focusPalette() { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }); input.select(); }
-$('open-palette').addEventListener('click', focusPalette);
-document.addEventListener('keydown', (e) => {
-  const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); focusPalette(); }
-  else if (e.key === '/' && !typing) { e.preventDefault(); focusPalette(); }
-});
-renderPalette();
-
-/* ---------- Three.js setup ---------- */
-const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
-const aim = new THREE.Vector3(1.5, 0, 0);
-
-const INK = 0xe9f1ff, ACCENT = 0xffd166;
-const lineMat = (color, opacity = 1) => new THREE.LineBasicMaterial({ color, transparent: true, opacity });
-
-// Faint floor grid, like the ground plane of an elevation drawing
-const floorPts = [];
-for (let x = -30; x <= 30; x += 2) floorPts.push(new THREE.Vector3(x, -3.4, -20), new THREE.Vector3(x, -3.4, 20));
-for (let z = -20; z <= 20; z += 2) floorPts.push(new THREE.Vector3(-30, -3.4, z), new THREE.Vector3(30, -3.4, z));
-scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(floorPts), lineMat(INK, 0.12)));
-
-/* ---------- The rack: edges drawn bottom to top under a scan line ---------- */
-const RACK_X = 4.6;
-const rack = new THREE.Group();
-rack.position.set(RACK_X, 0, 0);
-scene.add(rack);
-
-const edgeSets = [];
-function addEdges(geometry, x, y, z) {
-  const arr = new THREE.EdgesGeometry(geometry).attributes.position.array.slice();
-  for (let i = 0; i < arr.length; i += 3) { arr[i] += x; arr[i + 1] += y; arr[i + 2] += z; }
-  edgeSets.push({ arr, y });
-}
-addEdges(new THREE.BoxGeometry(3.2, 6.4, 2.4), 0, 0, 0); // chassis
-for (let k = 0; k < 9; k++) addEdges(new THREE.BoxGeometry(2.8, 0.3, 2.0), 0, -2.8 + k * 0.7, 0); // shelves
-addEdges(new THREE.BoxGeometry(3.6, 0.2, 2.8), 0, -3.3, 0); // feet
-edgeSets.sort((a, b) => a.y - b.y);
-
-const totalFloats = edgeSets.reduce((n, s) => n + s.arr.length, 0);
-const rackPositions = new Float32Array(totalFloats);
-let off = 0;
-edgeSets.forEach((s) => { rackPositions.set(s.arr, off); off += s.arr.length; });
-const rackGeo = new THREE.BufferGeometry();
-rackGeo.setAttribute('position', new THREE.BufferAttribute(rackPositions, 3));
-rackGeo.setDrawRange(0, reduceMotion ? totalFloats / 3 : 0);
-rack.add(new THREE.LineSegments(rackGeo, lineMat(INK, 0.95)));
-const rackVertexCount = totalFloats / 3;
-const RACK_BOTTOM = -3.4, RACK_TOP = 3.3;
-const DRAW_SECONDS = 3.2;
-
-// Scan line: a bright bar that sweeps up the rack while it draws
-const scanGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.4, 0, 1.4), new THREE.Vector3(2.4, 0, 1.4)]);
-const scanLine = new THREE.Line(scanGeo, lineMat(ACCENT, 0.9));
-rack.add(scanLine);
-
-// Dimension line on the right with ticks; fades in after the drawing finishes
-const dimPts = [];
-const DIM_X = 2.4;
-dimPts.push(new THREE.Vector3(DIM_X, RACK_BOTTOM, 0), new THREE.Vector3(DIM_X, RACK_TOP, 0));
-for (let y = RACK_BOTTOM; y <= RACK_TOP + 0.01; y += 0.67) {
-  dimPts.push(new THREE.Vector3(DIM_X - 0.2, y, 0), new THREE.Vector3(DIM_X + 0.2, y, 0));
-}
-const dimMat = lineMat(ACCENT, 0);
-rack.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dimPts), dimMat));
-
-/* ---------- Modules: slide out of the rack as you scroll, pop forward on hover ---------- */
-const modules = [];
-const leaderGroup = new THREE.Group();
-scene.add(leaderGroup);
-const leaderMat = lineMat(ACCENT, 0.9);
-const CALLOUT = new THREE.Vector3(8.2, 0, 3.6);
-
-const rackItems = venture.categories.map((c) => ({ name: c, url: venture.url }));
-const STEP = 5.6 / rackItems.length;
-rackItems.forEach((p, i) => {
-  const y = -2.6 + i * STEP;
-  const geo = new THREE.BoxGeometry(2.3, Math.min(0.55, STEP * 0.7), 1.5);
-  const group = new THREE.Group();
-  group.position.set(0, y, 1.7); // local to the rack, so modules turn with it
-  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), lineMat(INK, 0.9)));
-  const hit = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-  group.add(hit);
-  // A small packet that travels along the leader line while it is active
-  const packet = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: ACCENT }));
-  packet.visible = false;
-  leaderGroup.add(packet);
-  const leader = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), leaderMat);
-  leader.visible = false;
-  leaderGroup.add(leader);
-  group.userData = {
-    url: p.url, name: p.name, edges: group.children[0], hit, base: new THREE.Vector3(0, y, 1.7),
-    leader, packet, pos: 0, vel: 0, hot: 0, index: i,
-  };
-  rack.add(group);
-  modules.push(group);
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
 
-/* ---------- Pointer ---------- */
-const labelEl = document.getElementById('orb-label');
-const ray = new THREE.Raycaster();
-const pointer = new THREE.Vector2(9, 9);
-const parallax = new THREE.Vector2(0, 0);
-let hovered = null;
-if (finePointer) {
-  window.addEventListener('pointermove', (e) => {
-    pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    labelEl.style.left = e.clientX + 'px';
-    labelEl.style.top = e.clientY + 'px';
-  });
-}
-window.addEventListener('click', (e) => {
-  if (e.target.closest('a, button, input, .block, .card, .palette')) return;
-  ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
-  const hit = ray.intersectObjects(modules.map((m) => m.userData.hit), false)[0];
-  if (hit) window.open(hit.object.parent.userData.url, '_blank', 'noopener');
+/* ---------- Stack ---------- */
+const row = skills.map((s) => `<span>${esc(s)}</span>`).join('');
+$('track').innerHTML = row + row;
+$('core').textContent = coreStack.join('  ·  ');
+
+/* ---------- Education ---------- */
+$('edu').innerHTML = education.map((e) => `<li class="reveal">
+  <span class="yr mono">${esc(e.period)}</span>
+  <span><b>${esc(e.school)}</b><span class="d">${esc(e.degree)}</span>${e.detail ? `<i>${esc(e.detail)}</i>` : ''}</span>
+</li>`).join('');
+
+/* ---------- Résumé ---------- */
+const root0 = location.pathname.includes('/styles/') ? '../../' : './';
+['resume-hero', 'resume-contact', 'resume-menu'].forEach((id) => {
+  const a = $(id); if (!a) return;
+  a.href = root0 + profile.resume;
+  a.setAttribute('download', 'Harsh_Chaurasiya_Resume.pdf');
 });
 
-/* ---------- Scroll: turntable + exploded view ---------- */
-let scrollT = 0; // smoothed 0..1 across the page
-function scrollProgress() {
+/* ---------- Contact ---------- */
+const ico = {
+  in: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg>',
+  gh: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+};
+const cEmail = $('c-email');
+cEmail.textContent = profile.email;
+cEmail.href = `mailto:${profile.email}`;
+$('c-loc').textContent = `Based in ${profile.location}. I usually reply within a day or two.`;
+$('c-copy').addEventListener('click', async () => {
+  const btn = $('c-copy');
+  try { await navigator.clipboard.writeText(profile.email); btn.textContent = 'Copied'; btn.classList.add('done'); }
+  catch { getSelection().selectAllChildren(cEmail); btn.textContent = 'Selected'; }
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+});
+const socials = [
+  ['LinkedIn', profile.linkedin, ico.in],
+  ['GitHub', profile.github, ico.gh],
+  ['Instagram', profile.instagram, ico.ig],
+  [venture.domain, venture.url, ico.web],
+  [padharoji.domain, padharoji.url, ico.web],
+].filter(([, url]) => url);
+$('contact-actions').innerHTML = socials.map(([label, url, i]) =>
+  `<a class="btn social" href="${esc(url)}" target="_blank" rel="noopener">${i}<span>${esc(label)}</span></a>`).join('');
+
+$('c-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target, hint = $('f-hint');
+  const bad = [...f.querySelectorAll('[required]')].find((el) => !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+  f.querySelectorAll('[required]').forEach((el) => el.classList.toggle('invalid', el === bad));
+  if (bad) { hint.textContent = bad.type === 'email' ? 'Please check your email address.' : 'Please fill in every field.'; bad.focus(); return; }
+  const name = $('f-name').value.trim();
+  const subject = `${$('f-topic').value}: hello from ${name}`;
+  const body = `${$('f-msg').value.trim()}\n\n${name}\n${$('f-email').value.trim()}`;
+  location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  hint.textContent = `Your email app should open now. If it doesn't, write to ${profile.email}.`;
+});
+
+/* ---------- Nav + reveal ---------- */
+const nav = document.querySelector('.nav');
+const bar = $('progress'), toTop = $('to-top');
+const onScroll = () => {
+  nav.classList.toggle('scrolled', scrollY > 24);
   const max = document.documentElement.scrollHeight - innerHeight;
-  return max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  toTop.classList.toggle('show', scrollY > innerHeight * 0.9);
+};
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+const links = [...document.querySelectorAll('.nav nav a')];
+const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${en.target.id}`));
+}), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+const els = document.querySelectorAll('.reveal');
+if (reduceMotion || !('IntersectionObserver' in window)) els.forEach((el) => el.classList.add('in'));
+else {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => io.observe(el));
 }
 
-function resize() {
-  renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
+/* ---------- Theme ---------- */
+const root = document.documentElement;
+$('theme').addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try { localStorage.setItem('hc-theme', next); } catch {}
+});
+
+/* ---------- Mobile menu ---------- */
+const sheet = $('sheet'), menuBtn = $('menu-btn');
+const setMenu = (open) => {
+  sheet.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+menuBtn.addEventListener('click', () => setMenu(!sheet.classList.contains('open')));
+sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- Rotating word ---------- */
+const rot = $('rot'), words = [...rot.children];
+const fit = (el) => { rot.style.width = `${el.firstElementChild.getBoundingClientRect().width}px`; };
+document.fonts?.ready.then(() => fit(words[0]));
+if (!reduceMotion) {
+  let w = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const cur = words[w]; w = (w + 1) % words.length;
+    cur.classList.remove('on'); cur.classList.add('out');
+    words[w].classList.remove('out'); words[w].classList.add('on'); fit(words[w]);
+    setTimeout(() => cur.classList.remove('out'), 700);
+  }, 2400);
 }
-resize();
-addEventListener('resize', resize);
 
-const clock = new THREE.Clock();
-let visible = true;
-document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
-
-// Critically damped spring step: smooth start and stop without overshoot
-function spring(pos, vel, target, dt, k = 120) {
-  const c = 2 * Math.sqrt(k);
-  const acc = k * (target - pos) - c * vel;
-  vel += acc * dt;
-  pos += vel * dt;
-  return [pos, vel];
-}
-
-function frame() {
-  requestAnimationFrame(frame);
-  if (!visible) return;
-  const dt = Math.min(clock.getDelta(), 0.05);
-  const t = clock.elapsedTime;
-
-  // Camera drifts with the pointer
-  parallax.x += (pointer.x * 0.5 - parallax.x) * 0.05;
-  parallax.y += (pointer.y * 0.3 - parallax.y) * 0.05;
-  camera.position.set(parallax.x, 1.5 + parallax.y, 15);
-  camera.lookAt(aim);
-
-  // 1) Draw-on with a scan line; once done, the dimension line fades in
-  const p = reduceMotion ? 1 : Math.min(t / DRAW_SECONDS, 1);
-  const eased = 1 - Math.pow(1 - p, 2);
-  rackGeo.setDrawRange(0, Math.floor(eased * rackVertexCount));
-  const scanY = RACK_BOTTOM + eased * (RACK_TOP - RACK_BOTTOM);
-  scanLine.position.y = scanY;
-  scanLine.visible = p < 1;
-  dimMat.opacity += ((p >= 1 ? 0.7 : 0) - dimMat.opacity) * 0.06;
-
-  // 2) Scroll: the rack turns and the modules explode outward from it
-  scrollT += (scrollProgress() - scrollT) * 0.08;
-  const explode = reduceMotion ? 0 : Math.sin(Math.min(scrollT * 1.4, 1) * Math.PI / 2);
-  rack.rotation.y = reduceMotion ? 0 : scrollT * Math.PI * 1.2 + parallax.x * 0.15;
-  rack.position.y = reduceMotion ? 0 : Math.sin(t * 0.7) * 0.08;
-
-  // 3) Modules: exploded offset from scroll, plus a spring pop on hover
-  const callout = CALLOUT.clone();
-  modules.forEach((m) => {
-    const d = m.userData;
-    const isHot = m === hovered;
-    const spread = explode * (d.index - (modules.length - 1) / 2) * 0.2; // fan out vertically
-    const targetPos = (isHot ? 1.2 : 0) + explode * 1.4;
-    [d.pos, d.vel] = spring(d.pos, d.vel, targetPos, dt);
-    d.hot += ((isHot ? 1 : 0) - d.hot) * 0.18;
-    m.position.set(d.base.x, d.base.y + spread, d.base.z + d.pos);
-
-    d.edges.material.color.setRGB(
-      (0xe9 + (0xff - 0xe9) * d.hot) / 255,
-      (0xf1 + (0xd1 - 0xf1) * d.hot) / 255,
-      (0xff + (0x66 - 0xff) * d.hot) / 255
-    );
-
-    const active = d.hot > 0.05;
-    d.leader.visible = active;
-    d.packet.visible = active;
-    if (active) {
-      const start = new THREE.Vector3(d.base.x + 1.2, d.base.y + spread, d.base.z + d.pos).applyMatrix4(rack.matrixWorld);
-      const end = callout.clone();
-      end.y = start.y;
-      const reach = Math.min(d.hot, 1);
-      d.leader.geometry.setFromPoints([start, start.clone().lerp(end, reach)]);
-      // Packet rides along the leader, looping
-      const along = (t * 0.6 + d.index * 0.2) % 1;
-      d.packet.position.copy(start).lerp(end, along * reach);
-    }
+/* ---------- The ink line: drawn down the page as you scroll ---------- */
+const ink = $('ink'), inkPath = $('ink-path'), nib = $('nib'), main = document.querySelector('main');
+let inkLen = 0, shown = 0, target = 0;
+const layoutInk = () => {
+  const W = main.clientWidth, H = main.scrollHeight;
+  ink.setAttribute('width', W); ink.setAttribute('height', H); ink.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const m = W > 1400 ? (W - 1240) / 4 : Math.max(10, W * 0.035);
+  const secs = [...main.querySelectorAll('section')].slice(1);
+  const r = Math.min(24, m * 0.7);
+  let x = W / 2, y = Math.min(innerHeight * 0.95, main.querySelector('section').offsetHeight - 20);
+  let d = `M ${x} ${y}`;
+  secs.forEach((sec, i) => {
+    // Cross over in the empty space above each section, then run down its margin.
+    const nx = i % 2 ? W - m : m, top = sec.offsetTop, bottom = top + sec.offsetHeight;
+    const gapEnd = top + Math.min(90, sec.offsetHeight * 0.3);
+    d += ` C ${x} ${(y + top) / 2 + 40}, ${nx} ${Math.max(y, top - 40)}, ${nx} ${gapEnd}`;
+    if (i % 2 === 0) { const s2 = nx < W / 2 ? 1 : -1; d += ` c ${s2 * r * 1.6} ${r * 0.1}, ${s2 * r * 1.3} ${r * 1.9}, 0 ${r * 1.2} c ${-s2 * r * 1.1} ${-r * 0.5}, ${-s2 * r * 0.3} ${-r * 1.8}, 0 ${-r * 1.0}`; }
+    const w = (nx < W / 2 ? 1 : -1) * Math.min(10, m * 0.3), len = bottom - gapEnd - 40;
+    d += ` C ${nx + w} ${gapEnd + len * 0.33}, ${nx - w} ${gapEnd + len * 0.66}, ${nx} ${gapEnd + len}`;
+    x = nx; y = gapEnd + len;
   });
-
-  if (finePointer && !reduceMotion) {
-    ray.setFromCamera(pointer, camera);
-    const hit = ray.intersectObjects(modules.map((m) => m.userData.hit), false)[0];
-    hovered = hit ? hit.object.parent : null;
-    document.body.style.cursor = hovered ? 'pointer' : '';
-    if (hovered) {
-      labelEl.textContent = '▶ ' + hovered.userData.name.toUpperCase() + ' · OPEN IN DEVTOOLS';
-      labelEl.classList.add('on');
-    } else {
-      labelEl.classList.remove('on');
-    }
+  d += ` C ${x} ${y + 60}, ${W / 2} ${main.scrollHeight - 120}, ${W / 2} ${main.scrollHeight - 30}`;
+  inkPath.setAttribute('d', d);
+  inkLen = inkPath.getTotalLength();
+  inkPath.style.strokeDasharray = `${inkLen} ${inkLen}`;
+  onInk();
+};
+const onInk = () => {
+  const top = main.getBoundingClientRect().top + scrollY;
+  const H = main.scrollHeight;
+  target = Math.max(0, Math.min(1, (scrollY + innerHeight * 0.75 - top - innerHeight * 0.85) / (H - innerHeight * 0.85)));
+  if (reduceMotion) shown = target;
+};
+const drawInk = () => {
+  shown += (target - shown) * 0.12;
+  if (inkLen) {
+    inkPath.style.strokeDashoffset = inkLen * (1 - shown);
+    const p = inkPath.getPointAtLength(inkLen * shown);
+    nib.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    nib.style.opacity = shown > 0.002 && shown < 0.998 ? 1 : 0;
   }
+  requestAnimationFrame(drawInk);
+};
+addEventListener('scroll', onInk, { passive: true });
+addEventListener('resize', layoutInk);
+document.fonts?.ready.then(layoutInk);
+layoutInk();
+new ResizeObserver(layoutInk).observe(main);
+requestAnimationFrame(drawInk);
 
-  renderer.render(scene, camera);
-}
-frame();
+/* ---------- Résumé viewer ---------- */
+const cv = $('cv');
+const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const r = resume;
+$('cv-page').innerHTML = `
+  <header class="cv-head">
+    <h2 id="cv-name">${esc(r.name)}</h2>
+    <p class="cv-title">${esc(r.title)}</p>
+    <p class="cv-contact">${r.contact.map(([t, href]) => href ? `<a href="${esc(href)}">${esc(t)}</a>` : esc(t)).join(' | ')}</p>
+    <p class="cv-contact">${r.links.map(([k, t, href]) => `${esc(k)}: <a href="${esc(href)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' | ')}</p>
+  </header>
+  <section><h3>Professional Summary</h3><p>${esc(r.summary)}</p></section>
+  <section><h3>Professional Experience</h3>${r.experience.map((e) => `
+    <div class="cv-job">
+      <div class="cv-row"><b>${esc(e.company)} — ${esc(e.role)}</b><span>${esc(e.period)} | ${esc(e.place)}</span></div>
+      ${e.team ? `<p class="cv-role">${esc(e.team)}</p>` : ''}
+      <ul>${e.points.map((p) => `<li>${bold(p)}</li>`).join('')}</ul>
+    </div>`).join('')}
+  </section>
+  <section><h3>Technical Skills</h3><dl class="cv-skills">${r.skills.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
+  <section><h3>Education</h3>${r.education.map(([deg, school, yrs]) => `<div class="cv-row"><b>${esc(deg)}</b></div><p class="cv-role">${esc(school)} | ${esc(yrs)}</p>`).join('')}</section>`;
+const cvDl = $('cv-dl');
+cvDl.href = (location.pathname.includes('/styles/') ? '../../' : './') + profile.resume;
+cvDl.setAttribute('download', 'Harsh_Chaurasiya_Resume.pdf');
+const openCv = () => { if (!cv.open) { cv.showModal(); document.body.style.overflow = 'hidden'; } if (location.hash !== '#resume') history.replaceState(null, '', '#resume'); };
+const closeCv = () => { if (cv.open) cv.close(); };
+cv.addEventListener('close', () => { document.body.style.overflow = ''; if (location.hash === '#resume') history.replaceState(null, '', location.pathname + location.search); });
+cv.addEventListener('click', (e) => { if (e.target === cv) closeCv(); });
+$('cv-close').addEventListener('click', closeCv);
+$('cv-print').addEventListener('click', () => print());
+document.querySelectorAll('[data-cv]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); setMenu?.(false); openCv(); }));
+const fromHash = () => { if (location.hash === '#resume') openCv(); };
+addEventListener('hashchange', fromHash);
+fromHash();
