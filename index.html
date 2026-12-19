@@ -3,106 +3,251 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Harsh Chaurasiya — Software Engineer. Backend, payments and DevOps." />
-    <title>Harsh Chaurasiya — Software Engineer</title>
+    <meta name="description" content="Harsh Chaurasiya: founder of DevTools and Padharoji, software engineer at PhonePe, Bangalore." />
+    <title>Harsh Chaurasiya: Founder of DevTools and Padharoji</title>
+    <script>
+      try { const t = localStorage.getItem('hc-theme'); const h = new Date().getHours(); document.documentElement.dataset.theme = t || (h >= 6 && h < 18 ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Caveat:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="importmap">
-      { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-    </script>
   </head>
   <body>
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="orb-label" id="orb-label" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <!-- Chapter HUD -->
-    <aside class="hud" aria-label="Chapters">
-      <div class="hud-index mono" id="hud-index">00 / 05</div>
-      <ol class="hud-list">
-        <li><a href="#hero" data-ch="hero">Intro</a></li>
-        <li><a href="#about" data-ch="about">About</a></li>
-        <li><a href="#experience" data-ch="experience">Career</a></li>
-        <li><a href="#projects" data-ch="projects">Builds</a></li>
-        <li><a href="#education-chapter" data-ch="education">Education</a></li>
-        <li><a href="#contact" data-ch="contact">Contact</a></li>
-      </ol>
-      <div class="hud-bar"><span id="hud-bar"></span></div>
-    </aside>
+    <header class="nav">
+      <a href="#top" class="mark" aria-label="Back to top">H<em>c</em></a>
+      <nav aria-label="Sections">
+        <a href="#venture">Ventures</a>
+        <a href="#work">Work</a>
+        <a href="#builds">Builds</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="right">
+        <p class="clock mono"><span class="dot"></span><span id="loc"></span> · <span id="clock">--:--</span></p>
+        <button class="icon-btn theme" id="theme" type="button" aria-label="Switch light or dark theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="m1" d="M4 9h16"/><path class="m2" d="M4 15h16"/></svg>
+        </button>
+      </div>
+    </header>
 
-    <main>
-      <!-- 00 HERO -->
-      <section id="hero" class="chapter hero" data-chapter="0">
-        <p class="mono kicker">[ 00 ] Software Engineer · Bangalore</p>
-        <h1>Harsh<br />Chaurasiya</h1>
-        <p class="typed mono"><span id="typed"></span><span class="caret">_</span></p>
-        <p class="lede">Building payment systems, backend services and the cloud infrastructure behind them.</p>
-        <div class="actions">
-          <a href="#projects" class="btn solid">See builds</a>
-          <a href="#contact" class="btn">Contact</a>
+    <nav class="sheet" id="sheet" aria-label="Menu">
+      <a href="#venture">Ventures <small>1</small></a>
+      <a href="#work">Work <small>2</small></a>
+      <a href="#builds">Builds <small>3</small></a>
+      <a href="#contact">Contact <small>5</small></a>
+      <a href="#resume" data-cv>Résumé <small>view</small></a>
+      <a id="resume-menu" download>Download résumé <small>PDF</small></a>
+    </nav>
+
+    <main id="top">
+      <svg class="ink" id="ink" aria-hidden="true"><path id="ink-path"/></svg>
+      <svg class="nib" id="nib" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 6 10l6-8 6 8z" fill="var(--accent)"/><circle cx="12" cy="11" r="1.6" fill="var(--bg)"/></svg>
+      <!-- HERO -->
+      <section class="hero wrap">
+        <p class="hand hi">hi, I’m</p>
+        <div class="sig" aria-label="Harsh">
+          <svg viewBox="0 0 900 260" aria-hidden="true">
+            <text x="450" y="185" text-anchor="middle" id="sig-text">Harsh</text>
+          </svg>
+          <svg class="pen" id="pen" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(35 32 32)"><rect x="27" y="2" width="10" height="38" rx="4" fill="var(--pen)"/><rect x="27" y="30" width="10" height="4" fill="#c9a24a"/><path d="M27 40h10l-5 18z" fill="#c9a24a"/><path d="M32 46v12" stroke="var(--bg)" stroke-width="1"/></g></svg>
         </div>
-        <p class="scroll mono">scroll to fly →</p>
+        <p class="eyebrow mono reveal"><span id="name"></span> &nbsp;/&nbsp; <span id="role"></span></p>
+        <h1 class="reveal">
+          I build the quiet <em class="hl">infrastructure</em><br class="br-lg" />
+          behind millions of taps, and the<br class="br-lg" />
+          <span class="rot" id="rot"><span class="on"><em>tools</em></span><span><em>shortcuts</em></span><span><em>cheatsheets</em></span><span><em>utilities</em></span></span> developers reach for.
+        </h1>
+        <div class="hero-foot reveal">
+          <p class="lede" id="headline"></p>
+          <a class="now" id="now" href="#venture">
+            <span class="now-tag mono"><span class="live"></span>Now shipping</span>
+            <span class="now-title"><span id="now-name"></span> <span class="arrow">→</span></span>
+            <span class="now-sub mono" id="now-sub"></span>
+          </a>
+          <button class="btn resume-view" type="button" data-cv>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            View résumé
+          </button>
+          <a class="btn resume-btn" id="resume-hero" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download résumé
+          </a>
+        </div>
+        <dl class="facts reveal" id="facts"></dl>
       </section>
 
-      <!-- 01 ABOUT -->
-      <section id="about" class="chapter panel-left" data-chapter="1">
-        <div class="glass">
-          <p class="mono kicker">[ 01 ]</p>
-          <h2 class="section-title">About</h2>
-          <p class="lede" id="about-text"></p>
-          <div class="stats">
-            <div><strong data-count="129">0</strong><span>public repos</span></div>
-            <div><strong data-count="54">0</strong><span>followers</span></div>
-            <div><strong data-count="59">0</strong><span>stars</span></div>
+      <!-- VENTURE -->
+      <section id="venture" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">1</span>
+          <h2>The <em>ventures</em></h2>
+          <p class="sec-note mono" id="v-status"></p>
+        </header>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="venture reveal">
+          <div class="v-copy">
+            <h3 id="v-name"></h3>
+            <p class="v-tagline" id="v-tagline"></p>
+            <p class="v-summary" id="v-summary"></p>
+            <ul class="v-features" id="v-features"></ul>
+            <div class="actions">
+              <a class="btn solid" id="v-open">Open <span id="v-domain"></span> <span class="arrow">↗</span></a>
+              <a class="btn" id="v-repo">Read the source</a>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 02 EXPERIENCE -->
-      <section id="experience" class="chapter panel-right" data-chapter="2">
-        <div class="glass featured">
-          <span class="badge mono">Featured</span>
-          <p class="mono kicker">[ 02 ]</p>
-          <h2 class="section-title">Career</h2>
-          <ol class="timeline" id="timeline"></ol>
+          <figure class="demo" aria-label="A working sample: JSON formatter">
+            <div class="demo-bar mono">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="tabs" role="tablist" aria-label="Pick a tool" id="tabs"></span>
+              <button class="copy" id="copy" type="button">Copy</button>
+            </div>
+            <div class="demo-body">
+              <label class="sr" for="demo-in" id="demo-label">Input</label>
+              <textarea id="demo-in" class="mono" spellcheck="false" rows="3"></textarea>
+              <pre id="demo-out" class="mono" aria-live="polite"></pre>
+            </div>
+            <figcaption class="mono">Three of 70 tools. Edit the top box: it runs here, in your browser.</figcaption>
+          </figure>
         </div>
-      </section>
 
-      <!-- 03 PROJECTS -->
-      <section id="projects" class="chapter" data-chapter="3">
-        <div class="glass wide">
-          <p class="mono kicker">[ 03 ] · hover the orbs in 3D or pick below</p>
-          <h2 class="section-title">Builds</h2>
-          <div class="cards" id="cards"></div>
-          <p class="mono kicker stack-head">[ Stack ]</p>
-          <div class="chips" id="chips"></div>
-        </div>
-      </section>
+        <ul class="cats reveal" id="v-cats"></ul>
 
-      <!-- 04 EDUCATION -->
-      <section id="education-chapter" class="chapter panel-left" data-chapter="4">
-        <div class="glass">
-          <p class="mono kicker">[ 04 ]</p>
-          <h2 class="section-title">Education</h2>
-          <ol class="timeline" id="education"></ol>
-        </div>
-      </section>
-
-      <!-- 05 CONTACT -->
-      <section id="contact" class="chapter contact" data-chapter="5">
-        <div class="glass">
-          <p class="mono kicker">[ 05 ]</p>
-          <h2 class="section-title big">Let's build<br />something.</h2>
-          <div class="actions">
-            <a class="btn solid" href="https://github.com/harsh6768" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" id="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <article class="v2 reveal" id="v2">
+          <div class="v2-copy">
+            <p class="v2-kicker">Also building</p>
+            <h3 id="p-name"></h3>
+            <p class="v2-tagline" id="p-tagline"></p>
+            <p class="v2-summary" id="p-summary"></p>
+            <div class="actions">
+              <a class="btn v2-btn" id="p-open">Open <span id="p-domain"></span> <span class="arrow">↗</span></a>
+              <a class="btn" id="p-insta">Instagram</a>
+            </div>
           </div>
+          <div class="v2-side">
+            <ul class="v2-features" id="p-features"></ul>
+            <ul class="v2-fns" id="p-fns" aria-label="Wedding functions it covers"></ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">2</span>
+          <h2>Selected <em>work</em></h2>
+          <p class="sec-note mono">Click a row for detail</p>
+        </header>
+        <ol class="work" id="work-list"></ol>
+      </section>
+
+      <!-- BUILDS -->
+      <section id="builds" class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">3</span>
+          <h2>Other <em>builds</em></h2>
+          <p class="sec-note mono">Open source on GitHub</p>
+        </header>
+        <div class="builds" id="builds-grid"></div>
+      </section>
+
+      <!-- STACK -->
+      <section class="stack" aria-label="Stack">
+        <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+        <p class="wrap stack-core reveal"><span class="mono">Core stack</span> <span id="core"></span></p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section wrap">
+        <header class="sec-head reveal">
+          <span class="num hand">4</span>
+          <h2><em>Education</em></h2>
+        </header>
+        <ol class="edu" id="edu"></ol>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact wrap">
+        <svg class="scribble" viewBox="0 0 300 20" aria-hidden="true"><path d="M3 14 C 60 4, 120 18, 180 9 S 270 6, 297 12"/></svg>
+        <p class="eyebrow mono reveal">05 &nbsp;/&nbsp; Contact</p>
+        <h2 class="reveal">Let’s build something <em>useful.</em></h2>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="c-label mono">Email</p>
+            <div class="email-row">
+              <a class="email" id="c-email"></a>
+              <button class="copy" id="c-copy" type="button">Copy</button>
+            </div>
+            <div class="actions cv-pair">
+              <a class="btn solid resume-btn" id="resume-contact" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              Download résumé <span class="r-meta">PDF</span>
+            </a>
+            <button class="btn resume-view" type="button" data-cv>View résumé</button>
+            </div>
+            <p class="c-label mono">Elsewhere</p>
+            <div class="actions" id="contact-actions"></div>
+            <a class="qr reveal" id="qr" href="https://www.instagram.com/_harsh.chaurasiya_/" target="_blank" rel="noopener">
+              <svg class="qr-code" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for instagram.com/_harsh.chaurasiya_"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM4 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM2 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+              <span class="qr-text"><b>Scan to follow on Instagram</b><span>@_harsh.chaurasiya_</span></span>
+            </a>
+            <p class="c-note" id="c-loc"></p>
+          </div>
+          <form class="c-form reveal" id="c-form" novalidate>
+            <p class="c-label mono">Write to me</p>
+            <label>Your name<input id="f-name" name="name" autocomplete="name" required /></label>
+            <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required /></label>
+            <label>What’s it about?
+              <select id="f-topic" name="topic">
+                <option>A job or project</option>
+                <option>DevTools</option>
+                <option>Padharoji</option>
+                <option>Just saying hi</option>
+              </select>
+            </label>
+            <label>Message<textarea id="f-msg" name="message" rows="4" required></textarea></label>
+            <button class="btn solid" type="submit">Send message <span class="arrow">→</span></button>
+            <p class="c-hint" id="f-hint" aria-live="polite">Opens your email app with the message ready to send.</p>
+          </form>
         </div>
-        <p class="mono foot">© <span id="year"></span> Harsh Chaurasiya</p>
       </section>
     </main>
+
+    <footer class="foot wrap mono">
+      <span>© <span id="year"></span> Harsh Chaurasiya</span>
+      <a id="styles-link">Other styles</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <dialog class="cv" id="cv" aria-labelledby="cv-name">
+      <div class="cv-bar">
+        <span class="mono">Résumé</span>
+        <div class="cv-actions">
+          <a class="btn solid" id="cv-dl" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download PDF
+          </a>
+          <button class="btn" id="cv-print" type="button">Print</button>
+          <button class="icon-btn" id="cv-close" type="button" aria-label="Close résumé">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <article class="cv-page" id="cv-page"></article>
+    </dialog>
+
+    <button class="icon-btn to-top" id="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
 
     <script type="module" src="main.js"></script>
   </body>
