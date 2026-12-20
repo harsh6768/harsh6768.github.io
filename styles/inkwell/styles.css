@@ -479,6 +479,14 @@ main { position: relative; }
 .contact .actions { justify-content: center; }
 .scribble { display: none; }
 .foot { border-top: 1px dashed var(--line-2); }
+
+/* Visitor count: a handwritten line above the footer */
+.visits { text-align: center; padding-top: 8px; padding-bottom: 26px; color: var(--ink-2); }
+.visits[hidden] { display: none; }
+.visits .hand { display: inline-block; font-size: clamp(24px, 2.6vw, 32px); transform: rotate(-1.5deg); }
+.visits b { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.visits-line { display: block; width: min(220px, 60%); margin: 2px auto 0; color: var(--accent); stroke-dasharray: 240; stroke-dashoffset: 240; transition: stroke-dashoffset 1.4s .3s var(--ease); }
+.visits.in .visits-line { stroke-dashoffset: 0; }
 .sheet a small { font-family: var(--hand); font-size: 22px; color: var(--accent); }
 
 @media (max-width: 720px) {
