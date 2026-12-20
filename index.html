@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Caveat:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261221" />
+    <link rel="stylesheet" href="styles.css?v=20261222" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -232,6 +232,11 @@
       </section>
     </main>
 
+    <p class="visits wrap reveal" id="visits" hidden>
+      <span class="hand">You’re one of <b id="visits-n">0</b> visitors so far</span>
+      <svg class="visits-line" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M3 8c30-5 62-6 96-3s76 4 118-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </p>
+
     <footer class="foot wrap mono">
       <span>© <span id="year"></span> Harsh Chaurasiya</span>
       <a id="styles-link">Other styles</a>
@@ -260,6 +265,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
     </button>
 
-    <script type="module" src="main.js?v=20261221"></script>
+    <!-- Visitor count: GoatCounter (no cookies, no personal data). Dashboard at harsh6768.goatcounter.com -->
+    <script data-goatcounter="https://harsh6768.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" src="main.js?v=20261222"></script>
   </body>
 </html>

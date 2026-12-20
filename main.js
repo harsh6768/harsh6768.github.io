@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261221';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261222';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -13,6 +13,31 @@ $('loc').textContent = profile.location.split(',')[0];
 $('now-name').textContent = venture.name;
 $('now-sub').textContent = `${venture.status} · ${venture.domain}`;
 $('year').textContent = new Date().getFullYear();
+
+// Visitor count from GoatCounter's public counter. Stays hidden if it can't load.
+const visits = $('visits'), visitsN = $('visits-n');
+fetch('https://harsh6768.goatcounter.com/counter/TOTAL.json')
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(({ count }) => {
+    const total = parseInt(String(count).replace(/\D/g, ''), 10);
+    if (!total) return;
+    visits.hidden = false;
+    const show = (n) => { visitsN.textContent = n.toLocaleString('en-IN'); };
+    if (reduceMotion) return show(total);
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1400);
+        show(Math.round(total * (1 - (1 - k) ** 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(visits);
+  })
+  .catch(() => {});
 $('styles-link').href = location.pathname.includes('/styles/') ? '../' : './styles/';
 
 const current = experience[0];
