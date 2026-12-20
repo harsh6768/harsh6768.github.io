@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js?v=20261222';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js?v=20261223';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -16,10 +16,15 @@ $('year').textContent = new Date().getFullYear();
 
 // Visitor count from GoatCounter's public counter. Stays hidden if it can't load.
 const visits = $('visits'), visitsN = $('visits-n');
-fetch('https://harsh6768.goatcounter.com/counter/TOTAL.json')
-  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then(({ count_unique: count }) => {
-    const total = parseInt(String(count).replace(/\D/g, ''), 10);
+// GoatCounter caches each number for up to 4 hours, so read the site total and the
+// home page count together and show whichever is higher.
+const gc = (path) => fetch(`https://harsh6768.goatcounter.com/counter/${path}.json`)
+  .then((r) => (r.ok ? r.json() : { count_unique: '0' }))
+  .then((j) => parseInt(String(j.count_unique).replace(/\D/g, ''), 10) || 0)
+  .catch(() => 0);
+Promise.all([gc('TOTAL'), gc('%2F')])
+  .then((ns) => {
+    const total = Math.max(...ns);
     if (!total) return;
     visits.hidden = false;
     const show = (n) => { visitsN.textContent = n.toLocaleString('en-IN'); };
