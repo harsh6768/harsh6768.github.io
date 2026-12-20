@@ -221,7 +221,9 @@ $('c-form').addEventListener('submit', (e) => {
   if (bad) { hint.textContent = bad.type === 'email' ? 'Please check your email address.' : 'Please fill in every field.'; bad.focus(); return; }
   const name = $('f-name').value.trim();
   const subject = `${$('f-topic').value}: hello from ${name}`;
-  const body = `${$('f-msg').value.trim()}\n\n${name}\n${$('f-email').value.trim()}`;
+  const phone = $('f-phone')?.value.trim();
+  const tel = phone ? `\n${$('f-cc').value.split(' ')[0]} ${phone}` : '';
+  const body = `${$('f-msg').value.trim()}\n\n${name}\n${$('f-email').value.trim()}${tel}`;
   location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   hint.textContent = `Your email app should open now. If it doesn't, write to ${profile.email}.`;
 });
