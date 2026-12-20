@@ -18,7 +18,7 @@ $('year').textContent = new Date().getFullYear();
 const visits = $('visits'), visitsN = $('visits-n');
 fetch('https://harsh6768.goatcounter.com/counter/TOTAL.json')
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then(({ count }) => {
+  .then(({ count_unique: count }) => {
     const total = parseInt(String(count).replace(/\D/g, ''), 10);
     if (!total) return;
     visits.hidden = false;
