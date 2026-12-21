@@ -8,6 +8,8 @@ export const profile = {
   email: 'harshchaurasiya6768@gmail.com',
   // Your personal Instagram profile URL. Leave empty to hide it.
   instagram: 'https://www.instagram.com/_harsh.chaurasiya_/',
+  // YouTube channel (system design videos). Leave empty to hide it.
+  youtube: 'https://www.youtube.com/@behind.thetap',
   // Résumé PDF, relative to the site root.
   resume: 'resume/Harsh_Chaurasiya_Resume.pdf',
   role: 'Founder of DevTools and Padharoji, software engineer at PhonePe',
