@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Caveat:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261223" />
+    <link rel="stylesheet" href="styles.css?v=20261224" />
   </head>
   <body>
     <div class="grain" aria-hidden="true"></div>
@@ -57,14 +57,33 @@
     </nav>
 
     <main id="top">
-      <svg class="ink" id="ink" aria-hidden="true"><path id="ink-path"/></svg>
-      <svg class="nib" id="nib" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 6 10l6-8 6 8z" fill="var(--accent)"/><circle cx="12" cy="11" r="1.6" fill="var(--bg)"/></svg>
+      <svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- Rough, slightly bled edges, like ink soaking into paper -->
+          <filter id="ink-rough" x="-5%" y="-10%" width="110%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <!-- Wet ink pools darker at the bottom of each stroke -->
+          <linearGradient id="ink-wet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color: var(--ink-hi)"/>
+            <stop offset=".55" style="stop-color: var(--accent)"/>
+            <stop offset="1" style="stop-color: var(--ink-deep)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="ink" id="ink" aria-hidden="true"><path id="ink-bleed"/><path id="ink-path"/><g id="ink-drops"></g></svg>
+      <svg class="nib" id="nib" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31 4.5 15.5C4 12 6 6 7.5 1h9C18 6 20 12 19.5 15.5z" fill="var(--pen)"/><path d="M12 31 4.5 15.5C4 12 6 6 7.5 1h4.5z" fill="#c9a24a"/><path d="M12 31V16" stroke="var(--bg)" stroke-width="1"/><circle cx="12" cy="14" r="1.7" fill="var(--bg)"/></svg>
       <!-- HERO -->
       <section class="hero wrap">
         <p class="hand hi">hi, I’m</p>
         <div class="sig" aria-label="Harsh">
           <svg viewBox="0 0 900 260" aria-hidden="true">
             <text x="450" y="185" text-anchor="middle" id="sig-text">Harsh</text>
+            <g class="blots" filter="url(#ink-rough)">
+              <circle cx="708" cy="203" r="6"/><circle cx="724" cy="193" r="2.4"/><circle cx="694" cy="219" r="1.6"/><circle cx="733" cy="207" r="1.2"/>
+              <circle cx="214" cy="210" r="2.6"/><circle cx="202" cy="219" r="1.3"/>
+            </g>
           </svg>
           <svg class="pen" id="pen" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(35 32 32)"><rect x="27" y="2" width="10" height="38" rx="4" fill="var(--pen)"/><rect x="27" y="30" width="10" height="4" fill="#c9a24a"/><path d="M27 40h10l-5 18z" fill="#c9a24a"/><path d="M32 46v12" stroke="var(--bg)" stroke-width="1"/></g></svg>
         </div>
@@ -267,6 +286,6 @@
 
     <!-- Visitor count: GoatCounter (no cookies, no personal data). Dashboard at harsh6768.goatcounter.com -->
     <script data-goatcounter="https://harsh6768.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script type="module" src="main.js?v=20261223"></script>
+    <script type="module" src="main.js?v=20261224"></script>
   </body>
 </html>

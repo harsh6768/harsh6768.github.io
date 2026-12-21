@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js?v=20261223';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js?v=20261224';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -321,20 +321,23 @@ if (!reduceMotion) {
 }
 
 /* ---------- The ink line: drawn down the page as you scroll ---------- */
-const ink = $('ink'), inkPath = $('ink-path'), nib = $('nib'), main = document.querySelector('main');
-let inkLen = 0, shown = 0, target = 0;
+const ink = $('ink'), inkPath = $('ink-path'), inkBleed = $('ink-bleed'), drops = $('ink-drops'), nib = $('nib'), main = document.querySelector('main');
+let inkLen = 0, shown = 0, target = 0, tilt = 32, blots = [];
 const layoutInk = () => {
   const W = main.clientWidth, H = main.scrollHeight;
   ink.setAttribute('width', W); ink.setAttribute('height', H); ink.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const m = W > 1400 ? (W - 1240) / 4 : Math.max(10, W * 0.035);
   const secs = [...main.querySelectorAll('section')].slice(1);
   const r = Math.min(24, m * 0.7);
-  let x = W / 2, y = Math.min(innerHeight * 0.95, main.querySelector('section').offsetHeight - 20);
+  // Start just under the hero facts, so the line never runs through them.
+  let x = W / 2, y = main.querySelector('section').offsetHeight + 8;
   let d = `M ${x} ${y}`;
+  const spots = [];
   secs.forEach((sec, i) => {
     // Cross over in the empty space above each section, then run down its margin.
     const nx = i % 2 ? W - m : m, top = sec.offsetTop, bottom = top + sec.offsetHeight;
     const gapEnd = top + Math.min(90, sec.offsetHeight * 0.3);
+    spots.push([nx, gapEnd]);
     d += ` C ${x} ${(y + top) / 2 + 40}, ${nx} ${Math.max(y, top - 40)}, ${nx} ${gapEnd}`;
     if (i % 2 === 0) { const s2 = nx < W / 2 ? 1 : -1; d += ` c ${s2 * r * 1.6} ${r * 0.1}, ${s2 * r * 1.3} ${r * 1.9}, 0 ${r * 1.2} c ${-s2 * r * 1.1} ${-r * 0.5}, ${-s2 * r * 0.3} ${-r * 1.8}, 0 ${-r * 1.0}`; }
     const w = (nx < W / 2 ? 1 : -1) * Math.min(10, m * 0.3), len = bottom - gapEnd - 40;
@@ -342,23 +345,36 @@ const layoutInk = () => {
     x = nx; y = gapEnd + len;
   });
   d += ` C ${x} ${y + 60}, ${W / 2} ${main.scrollHeight - 120}, ${W / 2} ${main.scrollHeight - 30}`;
-  inkPath.setAttribute('d', d);
+  inkPath.setAttribute('d', d); inkBleed.setAttribute('d', d);
   inkLen = inkPath.getTotalLength();
-  inkPath.style.strokeDasharray = `${inkLen} ${inkLen}`;
+  inkPath.style.strokeDasharray = inkBleed.style.strokeDasharray = `${inkLen} ${inkLen}`;
+  // A small ink drop where the pen pauses at each section, shown once the line reaches it.
+  drops.innerHTML = spots.map(([sx, sy], i) => {
+    const s = i % 2 ? -1 : 1;
+    return `<g class="drop" data-y="${sy}"><circle cx="${sx}" cy="${sy}" r="3.4"/><circle cx="${sx + s * 9}" cy="${sy - 6}" r="1.3"/><circle cx="${sx - s * 6}" cy="${sy + 11}" r="0.9"/></g>`;
+  }).join('');
+  blots = [...drops.children];
   onInk();
 };
 const onInk = () => {
   const top = main.getBoundingClientRect().top + scrollY;
-  const H = main.scrollHeight;
-  target = Math.max(0, Math.min(1, (scrollY + innerHeight * 0.75 - top - innerHeight * 0.85) / (H - innerHeight * 0.85)));
+  if (!inkLen) return;
+  // Keep the pen on screen: find how far along the line it reaches a point 62% down the viewport.
+  const want = scrollY + innerHeight * 0.62 - top;
+  let lo = 0, hi = inkLen;
+  for (let k = 0; k < 18; k++) { const mid = (lo + hi) / 2; if (inkPath.getPointAtLength(mid).y < want) lo = mid; else hi = mid; }
+  target = scrollY + innerHeight >= document.documentElement.scrollHeight - 4 ? 1 : lo / inkLen;
   if (reduceMotion) shown = target;
 };
 const drawInk = () => {
   shown += (target - shown) * 0.12;
   if (inkLen) {
-    inkPath.style.strokeDashoffset = inkLen * (1 - shown);
-    const p = inkPath.getPointAtLength(inkLen * shown);
-    nib.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    inkPath.style.strokeDashoffset = inkBleed.style.strokeDashoffset = inkLen * (1 - shown);
+    const at = inkLen * shown, p = inkPath.getPointAtLength(at), q = inkPath.getPointAtLength(Math.max(0, at - 6));
+    // Held like a real pen, tilted up to the right, leaning a little into sideways strokes.
+    tilt += (32 + Math.max(-10, Math.min(10, (p.x - q.x) * 2)) - tilt) * 0.15;
+    nib.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${tilt}deg)`;
+    blots.forEach((b) => b.classList.toggle('on', p.y >= +b.dataset.y - 2));
     nib.style.opacity = shown > 0.002 && shown < 0.998 ? 1 : 0;
   }
   requestAnimationFrame(drawInk);
