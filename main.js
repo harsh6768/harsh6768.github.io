@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261223';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261224';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -178,7 +178,19 @@ document.querySelectorAll('.job button:not([disabled])').forEach((b) => b.addEve
 }));
 
 /* ---------- Builds ---------- */
-$('builds-grid').innerHTML = projects.filter((p) => p.name !== venture.name).map((p) => `
+const wideBuild = (p) => `
+  <article class="build wide reveal" id="${esc(p.covers.folder)}">
+    <span class="meta mono"><span>${esc(p.lang)}</span></span>
+    <span class="go" aria-hidden="true">→</span>
+    <div class="covers" aria-hidden="true">${p.covers.names.map((n) => `<img src="images/${esc(p.covers.folder)}/${esc(n)}.webp" width="400" height="500" alt="" loading="lazy" />`).join('')}</div>
+    <h3><a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.name)}</a></h3>
+    <p>${esc(p.desc)}</p>
+    <a class="code mono" href="${esc(p.url)}" target="_blank" rel="noopener">Code on GitHub</a>
+  </article>`;
+const kits = projects.filter((p) => p.covers);
+$('kits').innerHTML = kits.map(wideBuild).join('');
+$('new-line').innerHTML = kits.slice(0, 1).map((p) => `New: <a href="#${esc(p.covers.folder)}">${esc(p.name)}</a>`).join('');
+$('builds-grid').innerHTML = projects.filter((p) => p.name !== venture.name && !p.covers).map((p) => `
   <a class="build reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
     <span class="meta mono"><span>${esc(p.lang)}</span><span>${p.stars ? `★ ${p.stars}` : ''}</span></span>
     <span class="go" aria-hidden="true">→</span>

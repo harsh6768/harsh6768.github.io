@@ -76,6 +76,8 @@ export const education = [
 ];
 
 export const projects = [
+  // `covers` moves a project up to a wide card in Ventures on the main design (images/<folder>/<name>.webp).
+  { name: 'Instagram carousel kit', lang: 'Claude Code skill', stars: 0, live: 'https://harsh6768.github.io/instagram-carousel-kit/', desc: 'Give your AI tool a topic and pick one of 16 styles. It writes the post and makes the slides and caption, ready to upload.', url: 'https://github.com/harsh6768/instagram-carousel-kit', covers: { folder: 'carousel-kit', names: ['redpen', 'roadtrip', 'cutout', 'stack', 'headline'] } },
   { name: 'E-commerce', lang: 'Flutter', stars: 33, desc: 'Flutter e-commerce app with carousels and reusable components.', url: 'https://github.com/harsh6768/E-commerce' },
   { name: 'awesome-stripe', lang: 'JavaScript', stars: 7, desc: 'Cab-ride payments flow: moving funds to merchant accounts with Stripe.', url: 'https://github.com/harsh6768/awesome-stripe' },
   { name: 'web3-basics', lang: 'JavaScript', stars: 5, desc: 'Web3.js primer for connecting to the Ethereum blockchain.', url: 'https://github.com/harsh6768/web3-basics' },
