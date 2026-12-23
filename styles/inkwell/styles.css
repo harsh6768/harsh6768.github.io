@@ -625,9 +625,30 @@ main { position: relative; }
   padding: 0 2px; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
-/* One line in the hero that points to the newest build */
-.new-line { margin: -38px 0 20px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-align: center; }
-.new-line a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+/* The newest build in the hero: a fan of covers beside the name, or a small row on narrow screens */
+.new-kit a { display: flex; align-items: center; gap: 14px; margin: -10px 0 18px; }
+.fan { display: flex; padding-left: 8px; }
+.fan img { display: block; width: 44px; height: auto; margin-left: -8px; border: 1px solid var(--line-2); box-shadow: 0 6px 12px -8px rgba(0,0,0,.6); transition: transform .5s var(--ease); }
+.fan img:nth-child(1) { transform: rotate(-9deg); }
+.fan img:nth-child(2) { transform: translateY(-3px); z-index: 1; }
+.fan img:nth-child(3) { transform: rotate(9deg); }
+.new-label { font-size: 22px; line-height: 1.15; color: var(--ink); text-align: left; }
+.new-label i { font-style: normal; color: var(--rose); }
+.new-label b { font-weight: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+@media (max-width: 420px) { .new-kit a { gap: 10px; } .fan img { width: 38px; } .new-label { font-size: 20px; } }
+@media (min-width: 1240px) {
+  .new-kit { position: absolute; top: 132px; right: calc(28px - clamp(0px, (100vw - 1280px) / 4, 170px)); }
+  .new-kit a { display: block; margin: 0; rotate: 2deg; }
+  .fan { display: block; position: relative; width: clamp(236px, 17vw, 320px); aspect-ratio: 236 / 188; padding: 0; }
+  .fan img { position: absolute; top: 9%; left: 25%; width: 50%; margin: 0; box-shadow: 0 14px 24px -14px rgba(0,0,0,.55); }
+  .fan img:nth-child(1) { transform: translateX(-42%) rotate(-11deg); }
+  .fan img:nth-child(2) { transform: translateY(-5%); }
+  .fan img:nth-child(3) { transform: translateX(42%) rotate(11deg); }
+  .new-kit a:hover .fan img:nth-child(1) { transform: translateX(-54%) rotate(-15deg); }
+  .new-kit a:hover .fan img:nth-child(2) { transform: translateY(-10%); }
+  .new-kit a:hover .fan img:nth-child(3) { transform: translateX(54%) rotate(15deg); }
+  .new-label { display: block; margin-top: 10px; font-size: 25px; text-align: center; }
+}
 
 /* Wide build card with a row of covers */
 .kits { margin-top: clamp(48px, 6vw, 80px); }

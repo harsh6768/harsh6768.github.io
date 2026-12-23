@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261224';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from './data.js?v=20261224b';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -189,7 +189,9 @@ const wideBuild = (p) => `
   </article>`;
 const kits = projects.filter((p) => p.covers);
 $('kits').innerHTML = kits.map(wideBuild).join('');
-$('new-line').innerHTML = kits.slice(0, 1).map((p) => `New: <a href="#${esc(p.covers.folder)}">${esc(p.name)}</a>`).join('');
+$('new-kit').innerHTML = kits.slice(0, 1).map((p) => `<a href="#${esc(p.covers.folder)}">
+  <span class="fan" aria-hidden="true">${p.covers.names.slice(0, 3).map((n) => `<img src="images/${esc(p.covers.folder)}/${esc(n)}.webp" width="400" height="500" alt="" />`).join('')}</span>
+  <span class="new-label hand"><i>new:</i> <b>${esc(p.name)}</b></span></a>`).join('');
 $('builds-grid').innerHTML = projects.filter((p) => p.name !== venture.name && !p.covers).map((p) => `
   <a class="build reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
     <span class="meta mono"><span>${esc(p.lang)}</span><span>${p.stars ? `★ ${p.stars}` : ''}</span></span>
