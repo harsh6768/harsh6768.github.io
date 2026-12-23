@@ -1,4 +1,4 @@
-import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js?v=20261224c';
+import { profile, experience, education, projects, skills, venture, coreStack, padharoji, resume } from '../../data.js?v=20261224d';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -336,7 +336,8 @@ if (!reduceMotion) {
 
 /* ---------- The ink line: drawn down the page as you scroll ---------- */
 const ink = $('ink'), inkPath = $('ink-path'), nib = $('nib'), main = document.querySelector('main');
-let inkLen = 0, shown = 0, target = 0;
+let inkLen = 0, shown = 0, target = 0, inkOn = false, inkPts = [];
+const wakeInk = () => { if (!inkOn) { inkOn = true; requestAnimationFrame(drawInk); } };
 const layoutInk = () => {
   const W = main.clientWidth, H = main.scrollHeight;
   ink.setAttribute('width', W); ink.setAttribute('height', H); ink.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -358,6 +359,8 @@ const layoutInk = () => {
   d += ` C ${x} ${y + 60}, ${W / 2} ${main.scrollHeight - 120}, ${W / 2} ${main.scrollHeight - 30}`;
   inkPath.setAttribute('d', d);
   inkLen = inkPath.getTotalLength();
+  // Look the points up once here: getPointAtLength is slow on a path this long.
+  inkPts = Array.from({ length: 241 }, (_, i) => { const p = inkPath.getPointAtLength(inkLen * i / 240); return [p.x, p.y]; });
   inkPath.style.strokeDasharray = `${inkLen} ${inkLen}`;
   onInk();
 };
@@ -366,23 +369,27 @@ const onInk = () => {
   const H = main.scrollHeight;
   target = Math.max(0, Math.min(1, (scrollY + innerHeight * 0.75 - top - innerHeight * 0.85) / (H - innerHeight * 0.85)));
   if (reduceMotion) shown = target;
+  wakeInk();
 };
 const drawInk = () => {
-  shown += (target - shown) * 0.12;
+  const still = Math.abs(target - shown) < 0.0003;
+  shown = still ? target : shown + (target - shown) * 0.12;
   if (inkLen) {
     inkPath.style.strokeDashoffset = inkLen * (1 - shown);
-    const p = inkPath.getPointAtLength(inkLen * shown);
-    nib.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    const f = shown * 240, i = Math.min(239, Math.floor(f)), [x1, y1] = inkPts[i], [x2, y2] = inkPts[i + 1];
+    nib.style.transform = `translate(${x1 + (x2 - x1) * (f - i)}px, ${y1 + (y2 - y1) * (f - i)}px)`;
     nib.style.opacity = shown > 0.002 && shown < 0.998 ? 1 : 0;
   }
-  requestAnimationFrame(drawInk);
+  // Stop when the line has caught up. Scrolling starts it again.
+  if (still) inkOn = false; else requestAnimationFrame(drawInk);
 };
 addEventListener('scroll', onInk, { passive: true });
-addEventListener('resize', layoutInk);
+// Redraw once the page has settled, not on every frame of a resize or an opening row.
+let inkTimer;
+const relayoutInk = () => { clearTimeout(inkTimer); inkTimer = setTimeout(layoutInk, 120); };
+addEventListener('resize', relayoutInk);
 document.fonts?.ready.then(layoutInk);
-layoutInk();
-new ResizeObserver(layoutInk).observe(main);
-requestAnimationFrame(drawInk);
+new ResizeObserver(relayoutInk).observe(main);
 
 /* ---------- Résumé viewer ---------- */
 const cv = $('cv');

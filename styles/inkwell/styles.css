@@ -66,7 +66,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 
 .grain {
-  position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain); mix-blend-mode: overlay;
+  position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain); will-change: transform;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -81,7 +81,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .nav.scrolled { background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
 .mark { font: 400 26px/1 var(--serif); letter-spacing: -0.02em; justify-self: start; }
 .mark em { color: var(--accent); }
-.nav nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg-2) 70%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.nav nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg-2) 70%, transparent); }
 .nav nav a { font-size: 13.5px; color: var(--ink-2); padding: 6px 14px; border-radius: 999px; transition: color 0.2s, background 0.2s; }
 .nav nav a:hover, .nav nav a.on { color: var(--ink); background: var(--bg-3); }
 .right { justify-self: end; display: flex; align-items: center; gap: 14px; }
